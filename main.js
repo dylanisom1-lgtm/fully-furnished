@@ -52,7 +52,7 @@ function landing(){
  '<section class="split-section" id="farm"><div class="shell dual"><div class="introMini"><div class="kicker">The floor plan generator</div><h2>From drawing to <em>doorway.</em></h2><p>See how the game automatically builds a two-story home from a pair of floor plans. Switch floors, check the layout and turn the model around.</p>'+a('farmhouse','Explore the farmhouse','btn','Layers')+'</div><a class="teaser" href="#farmhouse" aria-label="Explore the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a></div></section>'+
  '<section class="shell section"><div class="headrow"><div><div class="kicker">The showcase home</div><h2>Make it feel like <em>yours.</em></h2></div>'+a('studio','Explore Studio','btn outline','House')+'</div>'+tour()+'</section>'+
  '<section class="shell section">'+prototypeTeaser()+'</section>'+
- '<section class="dark section"><div class="shell"><div class="headrow"><div><div class="kicker">Game modes</div><h2>One house, many games.</h2></div>'+a('modes','All game modes','btn pale','Gamepad2')+'</div><div class="featureModes">'+[GAMES[0],GAMES[3],GAMES[2]].map(gameCard).join('')+'</div></section>'+
+ '<section class="dark section"><div class="shell"><div class="headrow"><div><div class="kicker">Game modes</div><h2>Any house, many games.</h2></div>'+a('modes','All game modes','btn pale','Gamepad2')+'</div><div class="featureModes">'+[GAMES[0],GAMES[3],GAMES[2]].map(gameCard).join('')+'</div></section>'+
  '<section class="shell section"><div class="headrow"><div><div class="kicker">The catalogue</div><h2>Find the right piece.</h2></div>'+a('catalogue','Browse catalogue','btn outline','Library')+'</div><div class="cards mini">'+['modern_arm_chair_01','it_kitchen_table_023','potted_plant_01','home_shelf'].map(id=>itemCard(refs['furniture/'+id])).join('')+'</div></section>'
 }
 const tourViews=[['lounge','Living room','Leather recliners, an oak floor and a long view through to the dining table.','Armchairs'],['dinein','Dining room','A trestle table, six spindle chairs and a spot for the cat.','Dining'],['showcase-kitchen','Kitchen','Timber cabinets wrap the corner beside the refrigerator.','Appliances'],['front','Front garden','Follow the driveway past the trees and up to the front steps.',''],['patio','Deck','Step outside the dining room and look over the garden.','']]
@@ -95,7 +95,7 @@ function gameCard(g){
 function modes(g){
  title(g?g.name:'Game modes')
  if(!g){
- main.innerHTML='<div class="shell page">'+heading('Ways to play','Game modes','A room can be a hiding place, an obstacle course or the scene of a very expensive accident. Choose a mode to see how it works.')+
+ main.innerHTML='<div class="shell page">'+heading('Ways to play','Game modes','A room can be a hiding place, an obstacle course or the scene of a very expensive accident. Every mode is designed to be played in any house, including the floor plans you import.')+
  '<div class="guidegrid modes">'+GAMES.map(gameCard).join('')+'</div><p class="endnote">Nightwatch is a working prototype. Modes marked “To come” are concepts under consideration. Rules may change.</p></div>';return
  }
  if(g.id==='nightwatch'){nightwatch(g);return}

@@ -62,7 +62,7 @@ const HANDBOOK=[
   'Tip it|Keep holding a tall piece and tap the left button to tip it onto other furniture. The game tells you when it’s braced.',
   'Stack it|Press Q while carrying something to place it with care. Turn it with the mouse wheel, then release.',
   'Clear a jam|If the pile is wedged, pull back or take a piece away.'],
-  'A barricade slows zombies down, but they can shove it aside. Practice in the garage first. Stacking practice has no time limit, and you can press Enter to start the night when you’re ready.','modes/nightwatch'],
+  'A barricade slows zombies down, but they can shove it aside. Try stacking practice first. It has no time limit, and you can press Enter to start the night when you’re ready.','modes/nightwatch'],
  ['fixes','When something looks wrong','Reference','Wrench','guide-roommap','Find the symptom, then the first thing to check.',[],'','guide']
 ].map(([id,name,category,icon,pic,lead,steps,deep,target])=>({id,name,category,icon,pic,lead,steps,deep,target}))
 GUIDES.push(...HANDBOOK)
@@ -106,7 +106,7 @@ Object.assign(guideById('survival'),{pic:'nw-hero',lead:'Block the way in, plan 
  'Hold the door|Hold the right mouse button at a door to brace it. Let go before you lose your grip, and retreat.',
  'Aim for the head|Left-click to fire. Only a headshot stops a zombie for good. A knee shot drops a zombie to the floor, and a body shot does nothing.',
  'Use what’s around you|Left-click also throws whatever you’re holding. Shove with Space. Tap it to stomp a zombie on the floor and finish it off.'],
- deep:'Your layout changes how zombies reach you. A blocked passage sends them another way, noise draws them in, and they can climb or push past what’s in the way. They knock out lamps too. The yard connects to the house through five openings. Damage lasts for one round.'})
+ deep:'Your layout changes how zombies reach you. A blocked passage sends them another way, noise draws them in, and they can climb or push past what’s in the way. They knock out lamps too. Zombies can come in through any window or outside door, so every house plays differently. Damage lasts for one round.'})
 Object.assign(guideById('automatic'),{steps:[
  'Start from a plan|In the home import preview, look at the suggested style and the evidence for it. Change the style or keep the original finishes.',
  'Lock two favorites|In Finish Studio, choose two distinctive finishes by hand. Each one locks.',
