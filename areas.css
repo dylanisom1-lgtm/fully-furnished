@@ -1,0 +1,103 @@
+.material.bond{background-image:repeating-linear-gradient(0deg,transparent 0 27px,#7c371026 27px 55px)}
+.material.bond{position:relative}
+.material.bond i{background:repeating-linear-gradient(#fffae9ac 0 2px,transparent 2px 28px)}
+.material.bond:after,.material.bond:before{content:'';position:absolute;inset:0;mask:repeating-linear-gradient(#000 0 28px,transparent 28px 56px);background:repeating-linear-gradient(90deg,#fffae9ac 0 2px,transparent 2px 74px)}
+.material.bond:after{mask:repeating-linear-gradient(transparent 0 28px,#000 28px 56px);background-position-x:37px}
+.material.paver i{background:linear-gradient(#fff5db99 2px,transparent 2px),linear-gradient(90deg,#fff5db99 2px,transparent 2px);background-size:88px 55px}
+.material.planks i{background:repeating-linear-gradient(0deg,#5b412420 0 1px,#fff9d211 1px 28px,#24160936 28px 29px,transparent 29px 56px),repeating-linear-gradient(1deg,transparent 0 3px,#361a0808 4px 5px)}
+.material.lapboard i{background:repeating-linear-gradient(0deg,#0003 0,#0001 5px,#fff1 22px,#fff5 23px)}
+.material.batten i{background:repeating-linear-gradient(90deg,#fff5 0 2px,transparent 2px 8px,#0002 8px,transparent 14px 42px)}
+.finishing .pagehead{margin-bottom:16px}
+.finishing .pagehead h1{margin-bottom:0;font-size:clamp(2.8rem,4.55vw,4.2rem)}
+.finishing .catalogTabs{margin-bottom:32px}
+.finishHead,.backAreas,.family,.areaText>div{display:flex;align-items:center;gap:12px}
+.finishHead{flex-wrap:wrap;margin-bottom:18px;gap:14px}
+.finishHead:empty{display:none}
+.backAreas{font-size:1rem;font-weight:600;color:var(--pine);gap:8px;min-height:42px;border-radius:9px;padding:7px 14px;border:1px solid #a8b9a7}
+.backAreas:hover{background:var(--mist)}
+.finishHead>span{color:#9eafa4;font-size:1.5rem;font-weight:300}
+.finishHead h2{font-size:clamp(2.06rem,2.75vw,3rem)}
+.finishFilters{align-items:center;margin-bottom:16px}
+.finishFilters .searchInput{max-width:none}
+.finishFilters #kindSelect:empty{display:none}
+.finishFilters .select select{width:fit-content;min-width:176px;max-width:283px}
+.finishFilters .clearFilter{padding-inline:9px;height:42px}
+.finishing #resultsCount{margin:13px 0 20px;color:var(--muted);font-size:.95rem}
+.areaGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.55vw,27px)}
+.areaTitle{margin:28px 0 16px;font-size:.84rem;letter-spacing:.14em}
+.areaTitle:after{content:"";height:1px;flex:1;background:var(--line);margin-left:12px}
+.areaIndex section+section{margin-top:46px}
+.areaCard{display:flex;flex-direction:column;border-radius:16px;background:var(--white);border:1px solid var(--line);overflow:hidden;transition:box-shadow .2s,transform .2s,border-color .2s}
+.areaArt{background:#e2e5dc;aspect-ratio:1.91;overflow:hidden}
+.areaArt img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s;scale:1.13}
+.area-kitchen img,.area-walls-and-ceilings img,.area-flooring img,.area-bathroom img,.area-lighting img,.area-stairs img,.area-exterior-doors img,.area-interior-doors img,.area-windows img{scale:1.22}
+.area-lighting img{object-position:center 10%;transform-origin:50% 18%}
+.area-flooring img{object-position:center 83%}
+.area-roof img{object-position:center 44%}
+.areaCard:hover{border-color:#8aa68f;box-shadow:0 6px 20px #0c321712;transform:translateY(-2px)}
+.areaCard:hover img{transform:scale(1.045)}
+.areaText{padding:17px 18px 19px;flex:1}
+.areaText>div{justify-content:space-between;gap:6px}
+.areaText h3,.family h3{color:var(--forest);letter-spacing:-.032em;font-size:clamp(1.15rem,1.47vw,1.38rem);font-weight:600}
+.areaText span,.family span{flex-shrink:0;display:block;background:var(--mist);color:var(--pine);font-size:.86rem;font-weight:550;line-height:1.45;padding:2px 8px;border-radius:7px}
+.areaText p{font-size:.945rem;line-height:1.45;margin-top:6px}
+.areaCard:hover span{background:var(--pine);color:white}
+.finishGroup+.finishGroup{margin-top:40px}
+.family{margin-bottom:18px}
+.family h3{font-family:var(--head);font-weight:400;font-size:clamp(1.72rem,2.15vw,2.4rem);letter-spacing:-.04em}
+.family a{color:var(--leaf)}
+.family a:hover{text-decoration:underline}
+.family:after{content:"";height:1px;background:var(--line);flex:1}
+.finishGroup .info small{display:none}
+.finishGroup .info h3{margin-top:0}
+.finishGroup .info span{font-size:.9rem}
+.product .artbox:has(.cleanDetail){aspect-ratio:1.38;background:#eae9e4}
+.artbox>.cleanDetail{object-fit:contain;background:#eae9e4}
+.artbox:has(.cleanDetail){background:#eae9e4;aspect-ratio:1.38}
+@media(min-width:1010px){
+.finishing.choosing .finishHead{float:left;min-height:50px;margin-right:20px;margin-bottom:0}
+.finishing.choosing .finishFilters{margin-left:auto;max-width:min(60%,720px);justify-content:flex-end}
+.areaIndex,.finishing #resultsCount{clear:both}
+}
+@media(max-width:1150px){
+.areaGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.areaText{padding:15px 16px}
+}
+@media(max-width:915px){
+.areaGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.finishing .filters .select select{min-width:0;width:100%;max-width:100%;font-size:1rem}
+.finishing.choosing .filters .searchInput{flex-basis:52%}
+.finishFilters .clearFilter{padding:5px}
+.finishHead>span{display:none}
+.finishHead{justify-content:space-between}
+.finishHead .backAreas{order:1}
+}
+@media(max-width:620px){
+.finishing .pagehead h1{font-size:2.48rem}
+.finishing .catalogTabs{margin-bottom:23px}
+.finishHead{margin-bottom:14px;gap:9px}
+.finishHead h2{font-size:1.8rem}
+.finishHead .backAreas{font-size:.88rem;padding:7px 10px;gap:6px}
+.finishHead .backAreas svg{width:17px}
+.areaGrid{gap:12px}
+.finishing.choosing .filters .searchInput{flex-basis:100%}
+.finishing.choosing .filters .select{flex:1}
+.areaArt{aspect-ratio:1.42}
+.areaText{padding:12px 10px 14px}
+.areaText p{display:none}
+.areaText h3{font-size:1.035rem;overflow-wrap:break-word;letter-spacing:-.022em}
+.areaText span{padding:2px 6px;font-size:.8rem}
+.areaTitle{margin:22px 0 12px;font-size:.79rem}
+.areaIndex section+section{margin-top:30px}
+.finishGroup .info{padding-top:12px}
+.finishGroup .card .heart{width:32px;height:32px;top:5px;right:5px}
+.finishGroup .card .heart svg{width:16px;height:16px}
+.finishGroup+.finishGroup{margin-top:26px}
+.family{margin-bottom:12px}
+.areaCard{border-radius:12px}
+}
+@media(max-width:375px){
+.areaText span{display:none}
+.areaText h3{font-size:.98rem}
+.areaText{padding:11px 9px}
+}

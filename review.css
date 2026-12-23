@@ -1,0 +1,18 @@
+.focusBar{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.focusBar button{min-height:42px;color:var(--pine);font-size:.96rem;font-weight:550;padding:8px 18px;border-radius:24px;border:1px solid var(--line)}
+.focusBar button:hover{background:var(--mist)}
+.focusBar button[aria-pressed=true]{color:var(--white);background:var(--pine);border-color:var(--pine)}
+[data-explain]{text-align:center;margin-top:9px}
+.stage canvas{filter:drop-shadow(0 7px 5px #28332749)}
+.stage canvas.pan{cursor:move}
+.still.interiorShot img{width:auto;height:auto;max-height:100%;max-width:100%;scale:1.16;clip-path:inset(7% 7%);aspect-ratio:1.6;object-fit:contain}
+.still.interiorShot{background:#242822}
+@media(min-width:761px){.example .stage{height:clamp(400px,62vh,740px)}}
+@media(max-width:760px){
+.focusBar{display:grid;grid-template-columns:repeat(2,1fr)}
+.focusBar button{padding:7px 6px;font-size:.91rem}
+.focusBar:has(button[hidden]){grid-template-columns:repeat(3,1fr)}
+.spinTools .iconbtn{width:clamp(36px,10.6vw,42px)}
+[data-explain]{font-size:.93rem}
+}
+@media(max-width:390px){.focusBar button{font-size:.86rem;padding-inline:2px}}
