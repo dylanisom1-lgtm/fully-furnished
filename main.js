@@ -26,7 +26,7 @@ function announce(msg){let el=$('#toast');el.textContent=msg;el.classList.add('o
 function title(t){document.title=(t?t+' · Fully Furnished':'Fully Furnished · Your floor plan. Your playground.')}
 function topbar(){
  const links=routes.map(([r,t])=>'<a href="#'+r+'" '+(current===r?'aria-current="page"':'')+'>'+t+'</a>').join('')
- $('#header').innerHTML='<div class="shell nav">'+mark+'<nav aria-label="Main">'+links+'</nav><div class="utilities">'+ib('search','Search','Search')+'<a class="iconbtn favorites" href="#saved" title="Saved items" aria-label="Saved items">'+icon('Heart',21)+'<span class="counter"></span></a>'+keybtn('openFarm','Watch the demo','btn navdemo','CirclePlay')+ib('menu','Menu','Menu','mobileMenu','aria-controls="mobilelinks" aria-expanded="false"')+'</div></div><div id="mobilelinks" hidden>'+links+a('farmhouse','Try the demo')+'</div>'
+ $('#header').innerHTML='<div class="shell nav">'+mark+'<nav aria-label="Main">'+links+'</nav><div class="utilities">'+ib('search','Search','Search')+'<a class="iconbtn favorites" href="#saved" title="Saved items" aria-label="Saved items">'+icon('Heart',21)+'<span class="counter"></span></a>'+keybtn('openFarm','Watch the demo','btn navdemo','CirclePlay')+ib('menu','Menu','Menu','mobileMenu','aria-controls="mobilelinks" aria-expanded="false"')+'</div></div><div id="mobilelinks" hidden>'+links+a('farmhouse','Watch the demo')+'</div>'
  badge()
  $('#foot').innerHTML='<div class="shell footinside">'+mark+'<nav aria-label="Footer">'+links+'</nav><div class="small">Private preview</div></div>'
 }
@@ -60,8 +60,8 @@ function tour(idx=0){
  let [file,name,desc,item]=tourViews[idx]
  return '<div class="tour">'+photo(file,name)+'<div class="tourlabel"><h3>'+name+'</h3><p>'+desc+'</p>'+(item?keybtn('group:'+item,'Browse '+(item==='Dining'?'dining tables':item.toLowerCase()),'btn pale','Plus'):'')+'</div><div class="tourkeys">'+ib('tour:'+(idx+4)%5,'ChevronLeft','Previous view')+ib('tour:'+(idx+1)%5,'ChevronRight','Next view')+'</div></div><div class="tourTabs">'+tourViews.map((t,i)=>keybtn('tour:'+i,t[1],i===idx?'active':'','','aria-pressed="'+(i===idx)+'"')).join('')+'</div>'
 }
-// One kitchen in all twelve styles. The pictures are the style photographs with the game's on-screen hints removed.
-const kitchenPic=n=>artUrl('kitchen-'+String(n+1).padStart(2,'0'))
+// One kitchen in all twelve styles, using the style photographs.
+const kitchenPic=n=>artUrl(STYLES[n].pic)
 const kitchenText=s=>'<div><h3>'+s.name+'</h3><p>'+s.tag+'</p></div>'+a('catalogue/'+s.key,'See the '+s.name+' style','btn outline','Palette')
 function kitchens(n){
  const s=STYLES[n]
@@ -103,25 +103,37 @@ const settings={
 function modeArt(g,fast=false){
  return '<div class="setting '+g.id+'">'+photo(settings[g.id],g.id==='nightwatch'?'Nightwatch in the dining room':'In-game setting for '+g.name,fast)+'</div>'
 }
-function modePiece(g){
- const x=refs['furniture/'+g.pic.slice(6)]
- if(!x)return ''
- return a('catalogue/'+x.key,itemArt(x)+'<div><span class="category">From the catalogue</span><strong>'+escapeText(x.name)+'</strong></div>'+icon('Plus',18),'prop')
-}
 function gameCard(g){
- let active=g.id==='nightwatch'
- return '<a class="gamecard '+(active?'activegame':'')+'" href="#modes/'+g.id+'"><div class="gamepic">'+modeArt(g)+'<span class="status">'+(active?'Prototype':'To come')+'</span></div><div class="gbody"><div class="category">'+icon(g.icon,17)+g.type+'</div><h3>'+g.name+'</h3><p>'+g.lead+'</p></div></a>'
+ return '<a class="gamecard" href="#modes/'+g.id+'"><div class="gamepic">'+modeArt(g)+'</div><h3>'+g.name+'</h3><p>'+g.lead+'</p><small>'+g.type+' · '+(g.id==='nightwatch'?'Prototype':'To come')+'</small></a>'
 }
+// Nightwatch leads the page because it can be played. The other modes share one list: choosing a name shows its picture and rules.
+const wideList=matchMedia('(min-width:901px)')
 function modes(g){
  title(g?g.name:'Game modes')
- if(!g){
- main.innerHTML='<div class="shell page">'+heading('Ways to play','Game modes','A room can be a hiding place, an obstacle course or the scene of a very expensive accident. Every mode is designed to be played in any house, including the floor plans you import.')+
- '<div class="guidegrid modes">'+GAMES.map(gameCard).join('')+'</div><p class="endnote">Nightwatch is a working prototype. Modes marked “To come” are concepts under consideration. Rules may change.</p></div>';return
- }
- if(g.id==='nightwatch'){nightwatch(g);return}
- main.innerHTML='<div class="shell page">'+crumbs([['home','Home'],['modes','Game modes'],['',g.name]])+'<div class="modehero"><div class="modebody"><div class="kicker">To come &nbsp; / &nbsp; '+g.type+'</div><h1>'+g.name+'</h1><p class="lede">'+g.lead+'</p></div>'+modeArt(g,true)+'</div>'+
- '<div class="articleCols"><div><h2>How to play</h2><p>'+g.intro+'</p><p>'+g.detail+'</p></div><aside class="goal">'+icon(g.icon,32)+'<h3>The objective</h3><p>'+g.goal+'</p><div class="note">Proposed mode · Rules may change</div>'+modePiece(g)+'</aside></div>'+
- '<section class="section divider">'+blockTitle('More ways to play')+'<div class="guidegrid">'+[1,2,3].map(i=>gameCard(GAMES[(GAMES.indexOf(g)+i)%GAMES.length])).join('')+'</div></section></div>'
+ if(g?.id==='nightwatch'){nightwatch(g);return}
+ const [night,...ideas]=GAMES
+ main.innerHTML='<div class="shell page modesPage"><div class="pagehead"><h1>Game modes</h1><p class="lede">Every mode is designed to be played in any house, including the floor plans you import.</p></div>'+
+ '<section class="nightCard">'+clip('dark','A zombie knocking out two lamps in the living room')+'<div><div class="kicker">Prototype</div><h2>'+night.name+'</h2><p>'+night.lead+'</p>'+a('modes/nightwatch','See Nightwatch','btn','Moon')+'</div></section>'+
+ '<section class="ideas" id="ideas"><div class="subhead"><h2>On the drawing board</h2><p>Ideas for modes to come. Rules may change.</p></div><div class="ideaList">'+
+ ideas.map(x=>'<h3><button type="button" data-action="idea:'+x.id+'" aria-controls="idea-'+x.id+'" aria-expanded="false"><span>'+x.name+'</span><small>'+x.type+'</small></button></h3>'+
+  '<div class="idea" id="idea-'+x.id+'">'+modeArt(x)+'<p class="ideaLead">'+x.lead+'</p><p>'+x.intro+'</p><p>'+x.detail+'</p><p class="ideaGoal"><strong>The goal</strong>'+x.goal+'</p></div>').join('')+'</div></section></div>'
+ showIdea(g||(wideList.matches?ideas[0]:null))
+ const stopClips=watchClips(),fill=()=>{if(wideList.matches&&!$('.idea.open'))showIdea(ideas[0])}
+ wideList.addEventListener('change',fill)
+ stopViewer=()=>{stopClips();wideList.removeEventListener('change',fill)}
+}
+function showIdea(g){
+ $$('.ideaList button').forEach(b=>{
+  const on=b.dataset.action==='idea:'+g?.id
+  b.setAttribute('aria-expanded',on);$('#idea-'+b.dataset.action.slice(5)).classList.toggle('open',on)
+ })
+}
+function pickIdea(id,button){
+ // On a phone the list folds, so a second tap closes the open idea.
+ const close=!wideList.matches&&button.getAttribute('aria-expanded')==='true',g=close?null:GAMES.find(x=>x.id===id)
+ showIdea(g);title(g?g.name:'Game modes')
+ history.replaceState(history.state,'','#modes'+(g?'/'+id:''))
+ if(button.getBoundingClientRect().top<0)button.scrollIntoView({block:'start'})
 }
 const field=x=>x.id.split('.')[0]
 const most=(s,k)=>DB.finishes.filter(x=>field(x)===k&&x.affinity?.[s.n]===3)
@@ -175,9 +187,11 @@ function itemArt(x){
 }
 function star(x){return ib('star','Heart',(saved.has(x.key)?'Remove from saved':'Save item'),'heart', 'data-key="'+x.key+'" aria-pressed="'+saved.has(x.key)+'"')}
 function compareButton(x){const on=compare.includes(x.key);return keybtn('compare',on?'Comparing':'Compare','choice'+(on?' selected':''),on?'Check':'Columns2','data-key="'+x.key+'" aria-pressed="'+on+'"')}
+const cardSize=x=>x.size.map(n=>Math.round(n*(metric?2.54:1))).join(' × ')+(metric?' cm':' in')
+function compareIcon(x){const on=compare.includes(x.key);return ib('compare',on?'Check':'Columns2',on?'Remove from comparison':'Compare','cmp'+(on?' selected':''),'data-key="'+x.key+'" aria-pressed="'+on+'"')}
 function itemCard(x){
- let caption=x.type==='furniture'?size(x):x.type==='finishes'?x.area:x.tag
- return '<article class="card">'+star(x)+'<a class="openItem" href="#catalogue/'+x.key+'"><div class="artbox">'+itemArt(x)+'</div><div class="info">'+(x.type==='styles'?'':'<small>'+escapeText(groupName(x))+'</small>')+'<h3>'+escapeText(x.name)+'</h3><span>'+escapeText(caption)+'</span></div></a>'+compareButton(x)+'</article>'
+ const caption=x.type==='furniture'?cardSize(x):x.type==='finishes'?x.group:x.tag
+ return '<article class="card"><a class="openItem" href="#catalogue/'+x.key+'"><div class="artbox">'+itemArt(x)+'</div><div class="info"><h3>'+escapeText(x.name)+'</h3><span>'+escapeText(caption)+'</span></div></a><div class="cardTools">'+star(x)+compareIcon(x)+'</div></article>'
 }
 function measurement(){return '<div class="seg unit">'+['in','cm'].map((t,i)=>keybtn('unit:'+t,t,'','','aria-pressed="'+(metric===!!i)+'"')).join('')+'</div>'}
 function attributes(x){
@@ -199,7 +213,8 @@ function attributes(x){
  }
  return lines
 }
-const details=x=>'<dl>'+attributes(x).map(([k,v])=>'<div><dt>'+escapeText(k)+'</dt><dd>'+escapeText(v)+'</dd></div>').join('')+'</dl>'
+// The page already shows the category above the name.
+const details=x=>'<dl>'+attributes(x).filter(([k])=>!['Category','Selection'].includes(k)).map(([k,v])=>'<div><dt>'+escapeText(k)+'</dt><dd>'+escapeText(v)+'</dd></div>').join('')+'</dl>'
 function detailPage(x){
  title(x.name)
  let guide=x.type==='furniture'?'furniture':x.type==='styles'?'automatic':({Kitchen:'kitchens',Flooring:'floors',Bathroom:'bathrooms',Lighting:'ceilings','Walls and ceilings':field(x).startsWith('ceiling')?'ceilings':'walls','Trim and built-ins':'built-ins','Interior doors':'built-ins',Windows:'built-ins','Exterior doors':'built-ins',Roof:'exterior','Exterior walls':'exterior','Outdoor living':'porches',Stairs:'levels'})[x.area]||'finish'
@@ -227,49 +242,65 @@ function options(label,id,arr,defaultLabel){
  return '<option value="'+escapeText(val)+'" '+(filter[id]===String(val)?'selected':'')+'>'+escapeText(text)+'</option>'
  }).join('')+'</select>'+icon('ChevronDown',16)+'</label>'
 }
+// The side list: furniture categories, or finish areas grouped by inside and outside.
+const sideRow=(on,action,name,n)=>'<li>'+(action.startsWith('#')?'<a href="'+action+'"':'<button type="button" data-action="'+escapeText(action)+'"')+(on?' aria-current="true"':'')+'><span>'+escapeText(name)+'</span><small>'+n+'</small>'+(action.startsWith('#')?'</a>':'</button>')+'</li>'
+function sideList(){
+ if(catalogType==='furniture')return '<ul>'+sideRow(!filter.category,'cat:','All furniture',DB.items.length)+unique(DB.items,groupName).map(c=>sideRow(filter.category===c,'cat:'+c,c,DB.items.filter(x=>x.group===c).length)).join('')+'</ul>'
+ return '<ul>'+sideRow(false,'#catalogue/finishes','All finishes',DB.finishes.length)+'</ul>'+['Interiors','Exteriors'].map(s=>'<h2>'+s+'</h2><ul>'+FINISH_AREAS.filter(x=>x.section===s).map(x=>sideRow(filter.category===x.name,'#'+areaLink(x.name),x.name,DB.finishes.filter(f=>f.area===x.name).length)).join('')+'</ul>').join('')
+}
+const searchBox=label=>'<label class="searchInput">'+icon('Search',18)+'<input type="search" id="catalogSearch" placeholder="'+escapeText(label)+'" aria-label="'+escapeText(label)+'" value="'+escapeText(filter.q)+'"></label>'
 function catalogue(type='furniture',keep=false,fav=false,style,area){
  if(!Object.hasOwn(inv,type))type='furniture'
  catalogType=type;saving=fav
  if(!keep)filter={...filterState}
  if(style!==undefined)filter.style=String(style)
  if(type==='finishes'&&!fav)filter.category=area?.name||''
- const name=fav?'Saved':'Catalogue'
- title(type==='finishes'&&!fav?filter.category||'Finishes':name)
- const source=inv[type]
- const inds=Object.keys(inv)
- let tabsMarkup='<div class="catalogTabs">'+inds.map(t=>a((fav?'saved/':'catalogue/')+t,tabs[t]+'<span>'+(fav?inv[t].filter(x=>saved.has(x.key)).length:inv[t].length)+'</span>',type===t?'active':'')).join('')+'</div>'
- main.innerHTML='<div class="shell page listing">'+heading('Fully Furnished',name,type==='finishes'&&!fav?'':fav?'Favorites are saved on this device. Open a collection or compare your picks.':'Explore furniture, compare finishes and see how each architectural style shapes a home.')+tabsMarkup+
- (type==='finishes'?finishControls():
- '<div class="filters"><label class="searchInput">'+icon('Search')+'<input type="search" id="catalogSearch" placeholder="Search '+tabs[type].toLowerCase()+'" aria-label="Search '+tabs[type].toLowerCase()+'" value="'+escapeText(filter.q)+'"></label>'+
- (type==='furniture'?options('','category',unique(source,groupName),'All categories')+options('','use',Object.entries(useName),'All handling')+measurement():'')+'</div>'+
- '<div class="headrow count"><div id="resultsCount" role="status"></div><div class="row">'+keybtn('clear','Reset filters','clearFilter')+options('','sort',[['alpha','Name A–Z'],['reverse','Name Z–A'],...(type==='furniture'?[['light','Lightest first'],['width','Narrowest first']]:[])],'Default order')+'</div></div>'+
- '<div id="resultList" class="cards '+(type==='styles'?'styleGrid':'')+'"></div><div class="pagination"></div>')+'</div>'
- $('#catalogSearch').oninput=e=>{filter.q=e.target.value;filter.page=1;results()}
- main.querySelector('.listing').onchange=e=>{let id=e.target.dataset.filter;if(!id)return;filter[id]=e.target.value;if(id==='category')filter.kind='';filter.page=1;results()}
+ const name=fav?'Saved':'Catalogue',finish=type==='finishes'
+ title(finish&&!fav?filter.category||'Finishes':name)
+ const tabsMarkup='<nav class="catalogTabs" aria-label="'+name+'">'+Object.keys(inv).map(t=>a((fav?'saved/':'catalogue/')+t,tabs[t]+(fav?'<span>'+inv[t].filter(x=>saved.has(x.key)).length+'</span>':''),type===t?'active':'')).join('')+'</nav>'
+ const side=!fav&&type!=='styles'
+ const tools=type==='styles'?'':'<div class="listTools">'+(finish?finishTools():searchBox('Search furniture')+(side?'<div class="narrowOnly">'+options('','category',unique(DB.items,groupName),'All furniture')+'</div>':'')+options('','sort',[['alpha','Name A–Z'],['reverse','Name Z–A'],['light','Lightest first'],['width','Narrowest first']],'Sort')+measurement())+'</div>'
+ main.innerHTML='<div class="shell page listing'+(side?' withSide':'')+'"><div class="listHead"><h1>'+name+'</h1>'+tabsMarkup+'</div><div class="listBody">'+(side?'<nav class="sideList" aria-label="Categories"></nav>':'')+
+ '<div class="listMain"><div class="listBar"><div><h2 id="listTitle"></h2><div id="resultsCount" role="status"></div></div>'+tools+'</div><div id="resultList" class="cards '+(type==='styles'?'styleGrid':'')+'"></div><div class="pagination"></div></div></div></div>'
+ const search=$('#catalogSearch')
+ if(search)search.oninput=e=>{filter.q=e.target.value;filter.page=1;results()}
+ $('.listing').onchange=e=>{
+  const id=e.target.dataset.filter;if(!id)return
+  if(id==='category'&&finish&&!saving){go(e.target.value?areaLink(e.target.value):'catalogue/finishes');return}
+  filter[id]=e.target.value;if(id==='category')filter.kind='';filter.page=1;results()
+ }
  results()
 }
+// The unfiltered list takes one piece from each category in turn, so the first page shows a bit of everything.
+let mixedList
+function mixed(){
+ if(mixedList)return mixedList
+ const picks=['mid_century_lounge_chair','sofa_02','potted_plant_02','it_shelf_056','ceramic_vase_01','home_queen','bar_chair_round_01','bronze_whale_statue'].map(id=>refs['furniture/'+id])
+ const groups=new Map();for(const x of DB.items)if(!picks.includes(x))groups.set(x.group,[...(groups.get(x.group)||[]),x])
+ const rest=[],rows=[...groups.values()]
+ for(let i=0;rest.length<DB.items.length-picks.length;i++)for(const r of rows)if(r[i])rest.push(r[i])
+ return mixedList=picks.concat(rest)
+}
 function results(){
- let data=inv[catalogType].filter(x=>(!saving||saved.has(x.key))&&(!filter.q||matches(lookup(x),filter.q)))
+ const plain=catalogType==='furniture'&&!saving&&!filter.category&&!filter.sort&&!filter.q.trim()
+ let data=(plain?mixed():inv[catalogType]).filter(x=>(!saving||saved.has(x.key))&&(!filter.q||matches(lookup(x),filter.q)))
  if(filter.category)data=data.filter(x=>catalogType==='finishes'?x.area===filter.category:groupName(x)===filter.category)
+ const side=$('.sideList');if(side)side.innerHTML=sideList()
  if(catalogType==='finishes'){finishResults(data);return}
- if(filter.use)data=data.filter(x=>x.move===filter.use)
  if(filter.sort)data.sort((x,y)=>filter.sort==='alpha'?x.name.localeCompare(y.name):filter.sort==='reverse'?y.name.localeCompare(x.name):filter.sort==='light'?x.kg-y.kg:x.size[0]-y.size[0])
  const n=data.length,chunk=24,count=Math.ceil(n/chunk)
  filter.page=Math.min(Math.max(1,count),filter.page)
- let start=(filter.page-1)*chunk
- let list=data.slice(start,start+chunk)
- if(!filter.q&&!filter.category&&!filter.sort&&!saving&&catalogType==='furniture'&&!filter.use){
-  const picks=['mid_century_lounge_chair','sofa_02','potted_plant_02','it_shelf_056','ceramic_vase_01','home_queen','bar_chair_round_01','bronze_whale_statue']
-  const order=picks.map(id=>refs['furniture/'+id]).concat(data.filter(x=>!picks.includes(x.id)))
-  list=order.slice(start,start+chunk)
- }
- $('#resultsCount').textContent=(n?start+1+'–'+(start+list.length)+' of ':'')+n+' '+(catalogType==='furniture'?'pieces':tabs[catalogType].toLowerCase())+(filter.style!==''?' · Compatible and signature matches':'')
- $('#resultList').innerHTML=n?list.map(itemCard).join(''):'<div class="empty">'+icon(saving?'Heart':'Search',34)+'<h3>'+(saving?'Nothing saved in this collection':'No matches')+'</h3><p>'+(saving?'Save a favorite using the heart on its catalogue card.':'Try another phrase or clear your filters.')+'</p>'+(saving?a('catalogue/'+catalogType,'Browse '+tabs[catalogType].toLowerCase(),'btn'):keybtn('clear','Clear filters','btn'))+'</div>'
+ const start=(filter.page-1)*chunk,list=data.slice(start,start+chunk)
+ $('#listTitle').textContent=catalogType==='styles'?(saving?'':'Twelve looks for the same kitchen'):filter.category||(saving?'':'All furniture')
+ $('#resultsCount').textContent=catalogType==='styles'||saving&&!n?'':n+(n===1?' piece':' pieces')+(filter.q.trim()?' for “'+filter.q.trim()+'”':'')
+ const pick=$('[data-filter="category"]');if(pick)pick.value=filter.category
+ $('#resultList').innerHTML=n?list.map(itemCard).join(''):'<div class="empty">'+icon(saving?'Heart':'Search',34)+'<h3>'+(saving?'Nothing saved here yet':'No matches')+'</h3><p>'+(saving?'Use the heart on any piece to keep it on this device.':'Try another word or a different category.')+'</p>'+(saving?a('catalogue/'+catalogType,'Browse '+tabs[catalogType].toLowerCase(),'btn'):keybtn('clear','Show everything','btn'))+'</div>'
  let indices=[1,filter.page-1,filter.page,filter.page+1,count].filter((x,i,ar)=>x>=1&&x<=count&&ar.indexOf(x)===i).sort((a,b)=>a-b)
  $('.pagination').innerHTML=count<=1?'':ib('page:'+(filter.page-1),'ChevronLeft','Previous page','',filter.page===1?'disabled':'')+
   indices.map((v,i)=>(i&&v-indices[i-1]>1?'<span>…</span>':'')+keybtn('page:'+v,v,'iconbtn','','aria-label="Page '+v+'" '+(v===filter.page?'aria-current="page"':''))).join('')+ib('page:'+(filter.page+1),'ChevronRight','Next page','',filter.page===count?'disabled':'')
  history.replaceState({...history.state,filter:{...filter},type:catalogType},'')
 }
+const toListTop=()=>{if($('.listBody').getBoundingClientRect().top<0)$('.listBody').scrollIntoView({block:'start'})}
 function compareBar(){
  let bar=$('#compareBar')
  document.body.classList.toggle('comparing',!!compare.length)
@@ -394,12 +425,13 @@ function route(){
  else if(page==='prototype')prototype()
  else if(page==='studio')studio()
  else landing()
- if(jump?.group&&$('[data-filter="category"]')){filter.category=jump.group;filter.page=1;$('[data-filter="category"]').value=jump.group;results()}
+ if(jump?.group&&$('.sideList')){filter.category=jump.group;filter.page=1;results()}
  if(jump?.query){let t=$('#catalogSearch')||$('#topic');if(t){t.value=jump.query;t.dispatchEvent(new Event('input'))}}
  jump=null
  if(!initial)main.focus({preventScroll:true})
  initial=false
  window.scrollTo(0,prev?.scroll||0)
+ if(page==='modes'&&type&&type!=='nightwatch'&&!prev?.scroll)$('#ideas')?.scrollIntoView()
  requestAnimationFrame(()=>{if(prev?.scroll)window.scrollTo(0,prev.scroll)})
 }
 function go(dest){
@@ -444,7 +476,7 @@ function itemToggle(k,mode){
 }
 function refreshBar(){
  compareBar()
- $$('[data-action="compare"]').forEach(b=>b.outerHTML=compareButton(refs[b.dataset.key]))
+ $$('[data-action="compare"]').forEach(b=>b.outerHTML=(b.classList.contains('cmp')?compareIcon:compareButton)(refs[b.dataset.key]))
 }
 function resetFilter(){
  const area=(!saving&&catalogType==='finishes')?areaByName(filter.category):null
@@ -484,8 +516,10 @@ document.addEventListener('click',e=>{
  case 'stylePair':compare=['styles/craftsman','styles/midcentury-modern'];refreshBar();compareView();break
  case 'browseStyle':jump={style:val};go('catalogue/finishes');break
  case 'clear':resetFilter();break
- case 'page':filter.page=+val;results();$('.filters').scrollIntoView({block:'start'});break
- case 'unit':metric=val==='cm';try{localStorage.ffUnits=val}catch{};if($('#resultList')){results();$('.unit').outerHTML=measurement()}else{let [_,u,k]=location.hash.split('/');detailPage(refs[u+'/'+k])}break
+ case 'page':filter.page=+val;results();$('.listBody').scrollIntoView({block:'start'});break
+ case 'cat':filter.category=val;filter.page=1;results();toListTop();break
+ case 'idea':pickIdea(val,el);break
+ case 'unit':metric=val==='cm';try{localStorage.ffUnits=val}catch{};if($('#resultList')){results();if($('.unit'))$('.unit').outerHTML=measurement()}else{let [_,u,k]=location.hash.split('/');detailPage(refs[u+'/'+k])}break
  case 'search':search();break
  case 'moreResults':jump={query:$('#finder').value};go(val==='Field guide'?'guide':'catalogue/'+val.toLowerCase());break
  case 'close':dialog.close();break

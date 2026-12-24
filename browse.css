@@ -1,0 +1,149 @@
+/* Game modes and catalogue */
+.modesPage .pagehead{margin-bottom:clamp(26px,3vw,44px)}
+/* Mode cards on Home and Nightwatch: a picture with its words underneath, no box. */
+.gamecard{background:none;border:0;border-radius:0;overflow:visible}
+.gamecard:hover{transform:none;box-shadow:none}
+.gamepic,.gamecard:nth-child(3n) .gamepic,.gamecard:nth-child(3n+2) .gamepic{border-radius:14px;background:#dfe8dd}
+.gamecard h3{margin:18px 0 6px}
+.gamecard:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.gamecard small{margin-top:10px;font-size:.9rem;color:var(--leaf)}
+.dark .gamecard h3{color:var(--paper)}.dark .gamecard p{color:#cfdccf}.dark .gamecard small{color:#e9c48b}
+.nightCard{position:relative;display:grid;align-items:center;min-height:clamp(400px,39vw,590px);border-radius:20px;overflow:hidden;background:#02060f;color:#fbf8ec;isolation:isolate}
+.nightCard .clip{position:absolute;z-index:-1;top:0;bottom:0;right:0;width:74%}
+.nightCard .clipFrame{height:100%;aspect-ratio:auto;border-radius:0;background:#02060f}
+.nightCard .clipFrame:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02060f 0,#02060fb0 24%,transparent 52%);pointer-events:none}
+.nightCard .clipBtn{z-index:1;right:20px;bottom:20px}
+.nightCard>div{padding:clamp(28px,4.4vw,76px);max-width:560px}
+.nightCard h2{color:#fbf8ec;font-size:clamp(3rem,5.6vw,5.8rem);margin:14px 0 16px}
+.nightCard .kicker{color:#e9c48b}
+.nightCard p{color:#d5ddd6;font-size:1.12rem;max-width:25em}
+.nightCard .btn{margin-top:28px;background:#e9c48b;color:#0c1d22}.nightCard .btn:hover{background:#f6dcb0}
+.ideas{padding-top:clamp(56px,6.4vw,104px);scroll-margin-top:0}
+.ideaList{margin-top:clamp(22px,2.4vw,36px)}
+.ideaList h3{font:inherit;letter-spacing:0;border-top:1px solid var(--line)}
+.ideaList button{display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;min-height:60px;padding:13px 0;text-align:left;color:var(--forest)}
+.ideaList button span{font:400 clamp(1.5rem,1.9vw,1.95rem)/1.2 var(--head);letter-spacing:-.035em}
+.ideaList button small{flex:none;font-size:.95rem;color:var(--muted)}
+.ideaList button:hover span{color:var(--leaf)}
+.idea{display:none}.idea.open{display:block}
+.idea .setting{height:auto;aspect-ratio:1.72;border-radius:16px}
+.ideaLead{margin-top:24px;font:400 clamp(1.4rem,1.75vw,1.8rem)/1.34 var(--head);letter-spacing:-.022em;color:var(--forest);text-wrap:balance}
+.idea p:not(.ideaLead){max-width:39em;font-size:1.05rem}
+.ideaGoal{color:var(--ink)}.ideaGoal strong{margin-right:.55em;color:var(--leaf);font-weight:600}
+@media(min-width:901px){
+.ideaList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);grid-template-rows:repeat(11,auto) 1fr;column-gap:clamp(44px,6vw,110px)}
+.ideaList h3{grid-column:1}.ideaList h3:last-of-type{border-bottom:1px solid var(--line)}
+.idea{grid-column:2;grid-row:1/-1;align-self:start}
+.idea.open{animation:fade .3s ease}
+.ideaList button[aria-expanded=true] span{color:var(--leaf);font-style:italic}
+.ideaList button[aria-expanded=true] small{color:var(--leaf)}
+}
+@media(max-width:900px){
+.nightCard{display:block;min-height:0}
+.nightCard .clip{position:relative;width:100%}
+.nightCard .clipFrame{height:auto;aspect-ratio:1.5}
+.nightCard .clipFrame:after{background:linear-gradient(0deg,#02060f 0,transparent 40%)}
+.nightCard .clipBtn{right:12px;bottom:auto;top:12px}
+.nightCard>div{padding:0 22px 28px;margin-top:-14px;position:relative}
+.ideaList button{min-height:56px}
+.ideaList button[aria-expanded=true] span{color:var(--leaf)}
+.ideaList h3:last-of-type{border-bottom:1px solid var(--line)}
+.idea.open{padding:6px 0 30px}
+.ideaLead{margin-top:18px}
+}
+/* Catalogue: the heading shares a line with the three collections. */
+.listHead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 40px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:clamp(24px,2.6vw,38px)}
+.listHead h1{padding-bottom:16px}
+.listHead .catalogTabs{border:0;margin:0;gap:clamp(22px,2.6vw,42px)}
+.catalogTabs a{font-weight:500;padding:12px 1px 16px;border-width:2px;margin-bottom:-1px}
+.catalogTabs a:hover:not(.active){border-color:transparent}
+.catalogTabs span,.catalogTabs .active span{background:none;color:inherit;opacity:.7;padding:0;font-size:.86rem}
+.listBar{display:flex;align-items:center;justify-content:space-between;gap:14px 34px;margin-bottom:clamp(20px,1.9vw,28px);min-height:46px}
+.listBar h2{font-size:clamp(1.75rem,2.2vw,2.35rem);letter-spacing:-.038em}
+.listBar h2:empty,.listBar #resultsCount:empty{display:none}
+.listBar>div:first-child{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+#resultsCount{font-size:.95rem;color:var(--muted)}
+.listTools{display:flex;align-items:center;justify-content:flex-end;gap:8px 20px;flex:1}
+.listTools .searchInput{flex:0 1 230px;height:42px;padding:0 2px;gap:9px;background:none;border:0;border-bottom:1px solid #b9c6b7;border-radius:0}
+.listTools .searchInput:focus-within{border-color:var(--pine)}.listTools .searchInput input:focus-visible{outline:none}
+.listTools .searchInput:focus-within{box-shadow:0 1px 0 var(--pine)}
+.listTools .select select{height:42px;border:0;background:none;padding:0 24px 0 0;max-width:190px;font-size:.96rem;font-weight:500;color:var(--forest);field-sizing:content}
+.listTools .select svg{right:2px}
+.listTools .select select:hover{color:var(--leaf)}
+.listTools .unit{border:0;background:none;padding:0;gap:2px}
+.listTools .unit button{min-width:36px;padding:7px 8px;border-radius:7px;color:var(--muted);background:none;font-weight:500}
+.listTools .unit button[aria-pressed=true]{color:var(--forest);background:var(--mist)}
+#kindSelect:empty{display:none}
+.sideList{font-size:1rem}
+.sideList ul{list-style:none;margin:0;padding:0}
+.sideList h2{font:600 .95rem/1.3 'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;color:var(--forest);margin:22px 0 6px}
+.sideList :is(a,button){display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:4.5px 0;color:var(--muted);line-height:1.45}
+.sideList small{font-size:.85rem;color:#78897e}
+.sideList :is(a,button):hover span{color:var(--forest);text-decoration:underline;text-underline-offset:4px}
+.sideList [aria-current] span{color:var(--forest);font-weight:600}
+.narrowOnly{display:none}
+@media(min-width:1071px){
+.withSide .listBody{display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(36px,4.2vw,72px);align-items:start}
+.withSide.choosing .listBody{display:block}.choosing .sideList{display:none}
+.sideList{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cdd6cb transparent;padding-right:10px}
+.withSide:not(.choosing) .cards{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+}
+/* Pieces: the picture carries the card. Tools appear on hover, focus and touch. */
+.card{background:none;border:0;border-radius:0;overflow:visible}
+.card:hover{transform:none;box-shadow:none}
+.card .artbox{border-radius:12px;transition:filter .2s}
+.card:hover .artbox{filter:brightness(1.035)}
+.cards{row-gap:clamp(24px,2.3vw,36px)}
+.info{padding:12px 2px 0}
+.info h3{font-size:1.06rem;margin:0 0 3px;letter-spacing:-.018em}
+.card:hover .info h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.info span{font-size:.92rem}
+.cardTools{position:absolute;top:9px;right:9px;display:flex;flex-direction:row-reverse;gap:6px}
+.cardTools .iconbtn,.card .cardTools .heart{position:static;width:38px;height:38px;background:#fffefaed;color:var(--forest);box-shadow:none}
+.cardTools .iconbtn svg{width:18px;height:18px}
+.cardTools .iconbtn:hover{background:#fff;color:var(--leaf)}
+.cardTools .selected{background:var(--forest);color:#fff}
+@media(hover:hover){
+.cardTools .iconbtn{opacity:0;transition:opacity .15s}
+.card:hover .iconbtn,.card:focus-within .iconbtn,.cardTools .iconbtn[aria-pressed=true]{opacity:1}
+}
+@media(hover:none){.cardTools .cmp:not(.selected){display:none}}
+.finishGroup .info span{display:none}
+.finishGroup+.finishGroup{margin-top:46px}
+.family:after{display:none}.family h3{font-size:clamp(1.4rem,1.6vw,1.75rem)}
+.artbox>.kitchenStyle{scale:1}
+.styleGrid .artbox{aspect-ratio:1.6}
+/* Finish areas */
+.areaTitle{font:400 clamp(1.4rem,1.6vw,1.75rem)/1.2 var(--head);letter-spacing:-.035em;color:var(--forest);margin:0 0 16px;text-transform:none}
+.areaTitle:after{display:none}
+.areaIndex{display:block}
+.areaCard,.areaCard:hover{background:none;border:0;border-radius:0;overflow:visible;box-shadow:none;transform:none}
+.areaArt{border-radius:14px;aspect-ratio:1.62}
+.areaGrid{row-gap:30px}
+.areaCard h3{margin:14px 0 3px;font-size:1.14rem;color:var(--ink);letter-spacing:-.02em}
+.areaCard:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.areaCard p{font-size:.95rem;line-height:1.45}
+/* One piece: the picture fills its frame. */
+.product{align-items:start}
+.product .artbox:has(>img){aspect-ratio:auto;background:none}
+.product .artbox>img{height:auto;object-fit:cover}
+.product dl{margin-top:26px}
+@media(max-width:1070px){
+.narrowOnly{display:block}.sideList{display:none}
+.listBar{flex-wrap:wrap}
+}
+@media(max-width:760px){
+.listHead{display:block}.listHead h1{padding-bottom:6px}
+.listHead .catalogTabs{justify-content:flex-start;gap:26px}.catalogTabs a{font-size:1rem;padding:9px 1px 12px}
+.listTools{flex-basis:100%;flex-wrap:wrap;justify-content:flex-start;gap:4px 22px}
+.listTools .searchInput{flex:1 1 100%;max-width:none}
+.listTools .select{flex:none}.listTools .select select{max-width:46vw}
+.listTools .unit{margin-left:auto;width:auto}
+.cards{column-gap:14px}.info{padding:9px 1px 0}.info h3{font-size:1rem}.info span{font-size:.87rem}
+.card .artbox{aspect-ratio:1.2}
+.cardTools{top:7px;right:7px}.card .cardTools .heart{width:34px;height:34px}
+.areaGrid{gap:20px 14px}.areaCard h3{margin-top:10px;font-size:1.03rem}
+.gamecard h3{margin-top:14px}
+}
+@media(min-width:1151px){.areaIndex section:nth-child(2) .areaGrid{grid-template-columns:repeat(5,minmax(0,1fr))}.areaIndex section:nth-child(2) .areaArt{aspect-ratio:1.45}}
+.cardTools .iconbtn.selected:hover{background:var(--pine);color:#fff}
