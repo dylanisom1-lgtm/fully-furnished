@@ -54,4 +54,4 @@
 .tenants:before{background:linear-gradient(180deg,transparent 0,transparent 30%,#04070b 62%)}
 .tenantWords{padding:0 0 56px;margin-top:-48px}
 }
-@media(max-width:380px){.traceTabs button{padding-inline:9px}}
+@media(max-width:380px){.traceTabs.traceTabs button{padding-inline:6px;font-size:.84rem;min-width:0}}
