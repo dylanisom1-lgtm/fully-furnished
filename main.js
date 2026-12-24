@@ -2,6 +2,7 @@
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>Array.from(p.querySelectorAll(s)), main=$('#main'),dialog=$('#overlay')
 const escapeText=s=>String(s??'').replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[x]))
 ICONS.VolumeOff=ICONS.VolumeOff||'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6"/><path d="m22 9-6 6"/>'
+ICONS.ArrowUpDown=ICONS.ArrowUpDown||'<path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>'
 ICONS.Hand=ICONS.Hand||'<path d="M7 11V5a1.5 1.5 0 0 1 3 0v5V3.5a1.5 1.5 0 0 1 3 0V10 5a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-12.6 4L2 12.8a1.7 1.7 0 0 1 2.6-2.2L7 13z"/>'
 const icon=(key,size=20)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[key]||ICONS.Box)+'</svg>'
 const photo=(file,alt='',fast=false)=>'<img '+(fast?'fetchpriority="high"':'loading="lazy"')+' src="art/'+file+'.webp" alt="'+escapeText(alt)+'">'
@@ -248,7 +249,8 @@ function sideList(){
  if(catalogType==='furniture')return '<ul>'+sideRow(!filter.category,'cat:','All furniture',DB.items.length)+unique(DB.items,groupName).map(c=>sideRow(filter.category===c,'cat:'+c,c,DB.items.filter(x=>x.group===c).length)).join('')+'</ul>'
  return '<ul>'+sideRow(false,'#catalogue/finishes','All finishes',DB.finishes.length)+'</ul>'+['Interiors','Exteriors'].map(s=>'<h2>'+s+'</h2><ul>'+FINISH_AREAS.filter(x=>x.section===s).map(x=>sideRow(filter.category===x.name,'#'+areaLink(x.name),x.name,DB.finishes.filter(f=>f.area===x.name).length)).join('')+'</ul>').join('')
 }
-const searchBox=label=>'<label class="searchInput">'+icon('Search',18)+'<input type="search" id="catalogSearch" placeholder="'+escapeText(label)+'" aria-label="'+escapeText(label)+'" value="'+escapeText(filter.q)+'"></label>'
+// On a phone the search field stays folded behind this button until it is needed.
+const searchBox=label=>ib('openSearch','Search',label,'searchKey','aria-expanded="'+!!filter.q+'"')+'<label class="searchInput">'+icon('Search',18)+'<input type="search" id="catalogSearch" placeholder="'+escapeText(label)+'" aria-label="'+escapeText(label)+'" value="'+escapeText(filter.q)+'"></label>'
 function catalogue(type='furniture',keep=false,fav=false,style,area){
  if(!Object.hasOwn(inv,type))type='furniture'
  catalogType=type;saving=fav
@@ -259,8 +261,8 @@ function catalogue(type='furniture',keep=false,fav=false,style,area){
  title(finish&&!fav?filter.category||'Finishes':name)
  const tabsMarkup='<nav class="catalogTabs" aria-label="'+name+'">'+Object.keys(inv).map(t=>a((fav?'saved/':'catalogue/')+t,tabs[t]+(fav?'<span>'+inv[t].filter(x=>saved.has(x.key)).length+'</span>':''),type===t?'active':'')).join('')+'</nav>'
  const side=!fav&&type!=='styles'
- const tools=type==='styles'?'':'<div class="listTools">'+(finish?finishTools():searchBox('Search furniture')+(side?'<div class="narrowOnly">'+options('','category',unique(DB.items,groupName),'All furniture')+'</div>':'')+options('','sort',[['alpha','Name A–Z'],['reverse','Name Z–A'],['light','Lightest first'],['width','Narrowest first']],'Sort')+measurement())+'</div>'
- main.innerHTML='<div class="shell page listing'+(side?' withSide':'')+'"><div class="listHead"><h1>'+name+'</h1>'+tabsMarkup+'</div><div class="listBody">'+(side?'<nav class="sideList" aria-label="Categories"></nav>':'')+
+ const tools=type==='styles'?'':'<div class="listTools">'+(finish?finishTools():searchBox('Search furniture')+(side?'<div class="narrowOnly">'+options('','category',unique(DB.items,groupName),'All furniture')+'</div>':'')+'<div class="sortPick">'+icon('ArrowUpDown')+options('','sort',[['alpha','Name A–Z'],['reverse','Name Z–A'],['light','Lightest first'],['width','Narrowest first']],'Sort')+'</div>'+measurement())+'</div>'
+ main.innerHTML='<div class="shell page listing'+(side?' withSide':'')+(filter.q?' searchOpen':'')+'"><div class="listHead"><h1>'+name+'</h1>'+tabsMarkup+'</div><div class="listBody">'+(side?'<nav class="sideList" aria-label="Categories"></nav>':'')+
  '<div class="listMain"><div class="listBar"><div><h2 id="listTitle"></h2><div id="resultsCount" role="status"></div></div>'+tools+'</div><div id="resultList" class="cards '+(type==='styles'?'styleGrid':'')+'"></div><div class="pagination"></div></div></div></div>'
  const search=$('#catalogSearch')
  if(search)search.oninput=e=>{filter.q=e.target.value;filter.page=1;results()}
@@ -518,6 +520,7 @@ document.addEventListener('click',e=>{
  case 'clear':resetFilter();break
  case 'page':filter.page=+val;results();$('.listBody').scrollIntoView({block:'start'});break
  case 'cat':filter.category=val;filter.page=1;results();toListTop();break
+ case 'openSearch':{const on=$('.listing').classList.toggle('searchOpen');el.setAttribute('aria-expanded',on);if(on)$('#catalogSearch').focus();else if(filter.q){$('#catalogSearch').value='';filter.q='';filter.page=1;results()}break}
  case 'idea':pickIdea(val,el);break
  case 'unit':metric=val==='cm';try{localStorage.ffUnits=val}catch{};if($('#resultList')){results();if($('.unit'))$('.unit').outerHTML=measurement()}else{let [_,u,k]=location.hash.split('/');detailPage(refs[u+'/'+k])}break
  case 'search':search();break

@@ -147,3 +147,39 @@
 }
 @media(min-width:1151px){.areaIndex section:nth-child(2) .areaGrid{grid-template-columns:repeat(5,minmax(0,1fr))}.areaIndex section:nth-child(2) .areaArt{aspect-ratio:1.45}}
 .cardTools .iconbtn.selected:hover{background:var(--pine);color:#fff}
+
+/* Below the side list's width, the category menu becomes the heading. */
+.searchKey,.sortPick>svg{display:none}
+@media(max-width:1070px){
+.withSide #listTitle{display:none}
+.withSide .listBar>div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.withSide .listTools .narrowOnly{margin-right:auto}
+.withSide .listTools .narrowOnly select{height:46px;font:400 1.7rem/1.2 var(--head);letter-spacing:-.036em;max-width:min(100%,60vw);padding-right:30px}
+.withSide .listTools .narrowOnly svg{width:20px;height:20px}
+}
+@media(max-width:760px){
+.listing{padding-top:22px}
+.listHead h1{font-size:2.15rem;padding-bottom:0}
+.listHead{margin-bottom:12px}
+.listBar{margin-bottom:12px;min-height:0;gap:6px}
+.listTools{gap:2px 4px}
+.withSide .listTools .narrowOnly{flex:1 1 calc(100% - 100px);order:1}
+.withSide .listTools .narrowOnly select{font-size:1.5rem;max-width:100%}
+.listTools .iconbtn.searchKey{display:grid;place-items:center;order:2;width:44px;height:44px;color:var(--forest)}
+.sortPick{position:relative;order:3;width:44px;height:44px;display:grid;place-items:center;color:var(--forest);border-radius:50%}
+.sortPick>svg{display:block}
+.sortPick .select{position:absolute;inset:0}.sortPick .select svg{display:none}
+.sortPick .select select{width:100%;height:100%;max-width:none;opacity:0}
+.sortPick:focus-within{outline:2px solid var(--leaf)}
+.sortPick:has(option:checked:not([value=""])){background:var(--forest);color:#fff}
+.listTools .unit{display:none}
+.listTools .searchInput{display:none;order:4;margin-bottom:8px}
+.searchOpen .listTools .searchInput{display:flex}
+.searchOpen .searchKey{background:var(--mist)}
+.listTools #kindSelect,.listTools>.select{order:5;margin-right:16px}
+.cards{row-gap:22px}
+}
+@media(max-width:1070px){.withSide .listTools .narrowOnly{order:-1}.withSide .listTools .narrowOnly .select{width:fit-content;max-width:100%}}
+@media(max-width:760px){.withSide .listTools .narrowOnly{order:1}.listing:not(.withSide) :is(.searchKey,.sortPick){display:none}}
+/* Some browsers recolor light pages for dark mode. These parts are already dark or are artwork, so they keep their own colors. */
+.night,.night *,.nightCard,.nightCard *,.logo img,.onNight #header .utilities *{color-scheme:only light}
