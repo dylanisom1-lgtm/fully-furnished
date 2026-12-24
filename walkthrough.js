@@ -55,6 +55,6 @@ function walkthrough(g){
   ['Two floors on one page','Add a second copy of the page and crop each copy to one floor.'],
   ['Phone photos','Use a flat scan if you can. The game can turn a sideways page but can’t fix one photographed at an angle.'],
   ['Always walk it','Check every door and stair in Walk. The result is a game model. Don’t use it to plan real construction.']].map(([h,t])=>'<div><h4>'+h+'</h4><p>'+t+'</p></div>').join('')+'</div></section>'+
- '<section class="section"><div class="actions flat">'+a('farmhouse','Explore the farmhouse in 3D','btn','Box')+a('guide/import','Import your own plan','btn outline','ScanLine')+a('guide/fixes','Fix a problem','btn outline','Wrench')+'</div></section></div>'
+ '<section class="section"><div class="actions flat">'+a('farmhouse','Watch the farmhouse being built','btn','CirclePlay')+a('guide/import','Import your own plan','btn outline','ScanLine')+a('guide/fixes','Fix a problem','btn outline','Wrench')+'</div></section></div>'
  traceView(0)
 }

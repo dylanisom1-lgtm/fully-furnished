@@ -26,7 +26,7 @@ function announce(msg){let el=$('#toast');el.textContent=msg;el.classList.add('o
 function title(t){document.title=(t?t+' · Fully Furnished':'Fully Furnished · Your floor plan. Your playground.')}
 function topbar(){
  const links=routes.map(([r,t])=>'<a href="#'+r+'" '+(current===r?'aria-current="page"':'')+'>'+t+'</a>').join('')
- $('#header').innerHTML='<div class="shell nav">'+mark+'<nav aria-label="Main">'+links+'</nav><div class="utilities">'+ib('search','Search','Search')+'<a class="iconbtn favorites" href="#saved" title="Saved items" aria-label="Saved items">'+icon('Heart',21)+'<span class="counter"></span></a>'+keybtn('openFarm','Try the demo','btn navdemo','Box')+ib('menu','Menu','Menu','mobileMenu','aria-controls="mobilelinks" aria-expanded="false"')+'</div></div><div id="mobilelinks" hidden>'+links+a('farmhouse','Try the demo')+'</div>'
+ $('#header').innerHTML='<div class="shell nav">'+mark+'<nav aria-label="Main">'+links+'</nav><div class="utilities">'+ib('search','Search','Search')+'<a class="iconbtn favorites" href="#saved" title="Saved items" aria-label="Saved items">'+icon('Heart',21)+'<span class="counter"></span></a>'+keybtn('openFarm','Watch the demo','btn navdemo','CirclePlay')+ib('menu','Menu','Menu','mobileMenu','aria-controls="mobilelinks" aria-expanded="false"')+'</div></div><div id="mobilelinks" hidden>'+links+a('farmhouse','Try the demo')+'</div>'
  badge()
  $('#foot').innerHTML='<div class="shell footinside">'+mark+'<nav aria-label="Footer">'+links+'</nav><div class="small">Private preview</div></div>'
 }
@@ -49,7 +49,7 @@ function roomTabs(mode='room'){
 function landing(){
  title('')
  main.innerHTML='<section class="hero"><div class="shell heroLayout"><div class="intro"><div class="kicker">A home design sandbox</div><h1>Your floor plan.<br><em>Your playground.</em></h1><p>Upload a floor plan. Fully Furnished builds a 3D home you can walk through, decorate and play in.</p><div class="actions">'+a('farmhouse','See how it works','btn','CirclePlay')+a('modes','Game modes','btn outline','Gamepad2')+'</div></div><div class="showcase"><div id="model">'+scene()+'</div><div class="seg heroSwitch" aria-label="Dining room view">'+roomTabs()+'</div></div></div></section>'+
- '<section class="split-section" id="farm"><div class="shell dual"><div class="introMini"><div class="kicker">The floor plan generator</div><h2>From drawing to <em>doorway.</em></h2><p>See how the game automatically builds a two-story home from a pair of floor plans. Switch floors, check the layout and turn the model around.</p>'+a('farmhouse','Explore the farmhouse','btn','Layers')+'</div><a class="teaser" href="#farmhouse" aria-label="Explore the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a></div></section>'+
+ '<section class="split-section" id="farm"><div class="shell dual"><div class="introMini"><div class="kicker">The floor plan generator</div><h2>From drawing to <em>doorway.</em></h2><p>Watch the game build a two-story home from a pair of floor plans, then step inside and look around.</p>'+a('farmhouse','Watch the demo','btn','CirclePlay')+'</div><a class="teaser" href="#farmhouse" aria-label="Watch the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a></div></section>'+
  '<section class="shell section"><div class="headrow"><div><div class="kicker">The showcase home</div><h2>Make it feel like <em>yours.</em></h2></div>'+a('studio','Explore Studio','btn outline','House')+'</div>'+tour()+'</section>'+
  '<section class="shell section">'+prototypeTeaser()+'</section>'+
  '<section class="dark section"><div class="shell"><div class="headrow"><div><div class="kicker">Game modes</div><h2>Any house, many games.</h2></div>'+a('modes','All game modes','btn pale','Gamepad2')+'</div><div class="featureModes">'+[GAMES[0],GAMES[3],GAMES[2]].map(gameCard).join('')+'</div></section>'+
@@ -60,18 +60,10 @@ function tour(idx=0){
  let [file,name,desc,item]=tourViews[idx]
  return '<div class="tour">'+photo(file,name)+'<div class="tourlabel"><h3>'+name+'</h3><p>'+desc+'</p>'+(item?keybtn('group:'+item,'Browse '+(item==='Dining'?'dining tables':item.toLowerCase()),'btn pale','Plus'):'')+'</div><div class="tourkeys">'+ib('tour:'+(idx+4)%5,'ChevronLeft','Previous view')+ib('tour:'+(idx+1)%5,'ChevronRight','Next view')+'</div></div><div class="tourTabs">'+tourViews.map((t,i)=>keybtn('tour:'+i,t[1],i===idx?'active':'','','aria-pressed="'+(i===idx)+'"')).join('')+'</div>'
 }
-function farmhouse(){
- title('Floor plan demo')
- let sub=(op,ic,t)=>'<button data-op="'+op+'" class="iconbtn" aria-label="'+t+'" title="'+t+'">'+icon(ic)+'</button>'
- main.innerHTML='<div class="shell page example">'+crumbs([['home','Home'],['studio','Studio'],['','Floor plan demo']])+heading('Interactive example','Modern Farmhouse','Two sheets, one house. Compare the original floor plans with the layout generated by Fully Furnished.')+
- '<section id="viewer"><div class="viewbar"><div class="seg">'+[['plan','Floor plan','ScanLine'],['model','3D model','Box'],['game','In game','House']].map(([v,t,i])=>'<button data-view="'+v+'">'+icon(i,18)+t+'</button>').join('')+'</div><div class="seg floorLevel"><button data-level="0">Main floor</button><button data-level="1">Upstairs</button></div></div><div class="stage"><canvas tabindex="0" aria-label="Drag the model, or use the left and right keys to rotate"></canvas><div class="still" hidden><img data-still><button data-action="expandPlan" class="expandPlan btn pale">View full plan</button></div><div class="spinTools">'+sub('left','RotateCcw','Rotate left')+sub('right','RotateCw','Rotate right')+sub('out','Minus','Zoom out')+sub('in','Plus','Zoom in')+sub('pan','Hand','Pan the model')+sub('labels','MapPin','Show room names')+sub('reset','Focus','Reset view')+'</div></div><div class="focusBar" role="group" aria-label="Model viewpoints"><button data-focus="all">Whole floor</button><button data-focus="main">Main stair</button><button data-focus="side">Garage stair</button><button data-focus="gallery">Open gallery</button></div><div class="gameViews focusBar" role="group" aria-label="In-game views" hidden></div><p data-explain aria-live="polite"></p></section>'+
- '<article class="articleCols"><div><div class="kicker">In the desktop game</div><h2>Bring in your own plan.</h2><p>Home imports start with a PDF or an image on your computer. This site uses the Modern Farmhouse sample for the interactive preview.</p>'+a('guide/import','Read the import guide','btn','BookOpen')+'</div><div class="steps">'+['Select the floor sheets|Open Properties, choose Import blueprint and check the order of the main and upper floors. A home can use multiple sheets. An apartment uses one unit.','Set the scale|Measure one known length. Inspect detected openings, room labels and walls, then check that the stairs line up.','Build and walk|Preview the proposed finishes or keep the original materials. Build the property and walk it to catch missing doors or awkward connections. Add furniture in Studio.'].map((q,i)=>{let [h,p]=q.split('|');return '<div><b>'+(i+1)+'</b><section><h3>'+h+'</h3><p>'+p+'</p></section></div>'}).join('')+'</div></article></div>'
- stopViewer=floorViewer($('#viewer'))
-}
 function studio(){
  title('Design Studio')
  main.innerHTML='<div class="shell page">'+heading('Design Studio','Make yourself at home.','Build from a plan, adjust the layout and fill the rooms with pieces that mean something to you.')+
- '<div class="leadfeature">'+photo('main','Cutaway of the showcase home',true)+'<div><div class="kicker">Start with a floor plan</div><h2>See what the game builds.</h2><p>Start from a blank layout, a starter house or a local blueprint. Follow the Modern Farmhouse through import before trying the tools yourself.</p>'+a('farmhouse','Try the demo','btn','Box')+'</div></div>'+
+ '<div class="leadfeature">'+photo('main','Cutaway of the showcase home',true)+'<div><div class="kicker">Start with a floor plan</div><h2>See what the game builds.</h2><p>Start from a blank layout, a starter house or a local blueprint. Follow the Modern Farmhouse through import before trying the tools yourself.</p>'+a('farmhouse','Watch the demo','btn','CirclePlay')+'</div></div>'+
  '<section class="section">'+blockTitle('Inside the showcase home','One home, recreated room by room in Studio. This is a separate, hand-furnished project from the farmhouse demonstration.')+tour()+'</section>'+
  '<section class="section">'+prototypeTeaser()+'</section>'+
  '<section class="divider section">'+blockTitle('Choose a project')+'<div class="guidegrid">'+['rooms','finish','furniture','kitchens','automatic','outside'].map(id=>guideCard(GUIDES.find(g=>g.id===id))).join('')+'</div></section>'+
@@ -294,7 +286,7 @@ function guide(g){
  more=[...more.slice(at),...more.slice(0,at)].slice(0,3)
  const old=['import','levels','rooms','automatic','finish'].includes(g.id)
  main.innerHTML='<div class="shell page">'+crumbs([['home','Home'],['guide','Field guide'],['',g.name]])+heading(g.category,g.name,g.lead)+
- '<div class="reading"><article><ol class="directions">'+g.steps.map(t=>'<li>'+stepText(t)+'</li>').join('')+'</ol><details><summary>How it works '+icon('Plus')+'</summary><p>'+g.deep+'</p></details><div class="actions flat">'+a(g.target,({'farmhouse':'Open the floor plan demo','studio':'Visit Studio','modes/nightwatch':'Explore Nightwatch','guide/generator':'See the full walkthrough'})[g.target]||'Explore the catalogue','btn','BookOpen')+(g.more?a(g.more[0],g.more[1],'btn outline','Moon'):'')+'</div></article><button type="button" class="illustration '+(old?'uiReference':'')+'" data-action="zoom:'+g.pic+'" data-title="'+escapeText(g.name)+'" aria-label="Enlarge picture">'+photo(g.pic,g.name,true)+'<span class="zoomHint">'+icon('Maximize2',16)+'</span></button></div>'+
+ '<div class="reading"><article><ol class="directions">'+g.steps.map(t=>'<li>'+stepText(t)+'</li>').join('')+'</ol><details><summary>How it works '+icon('Plus')+'</summary><p>'+g.deep+'</p></details><div class="actions flat">'+a(g.target,({'farmhouse':'Watch the floor plan demo','studio':'Visit Studio','modes/nightwatch':'Explore Nightwatch','guide/generator':'See the full walkthrough'})[g.target]||'Explore the catalogue','btn','BookOpen')+(g.more?a(g.more[0],g.more[1],'btn outline','Moon'):'')+'</div></article><button type="button" class="illustration '+(old?'uiReference':'')+'" data-action="zoom:'+g.pic+'" data-title="'+escapeText(g.name)+'" aria-label="Enlarge picture">'+photo(g.pic,g.name,true)+'<span class="zoomHint">'+icon('Maximize2',16)+'</span></button></div>'+
  (g.id==='survival'?'<section class="guideExtra"><h2>Controls</h2>'+keyTable()+'</section>':'')+
  (g.table||g.notes?'<section class="guideExtra">'+guideTable(g.table)+(g.notes?'<div class="noteGrid">'+g.notes.map(([h,t])=>'<div><h3>'+h+'</h3><p>'+t+'</p></div>').join('')+'</div>':'')+'</section>':'')+lesson(g.id)+
  (more.length?'<div class="section divider">'+blockTitle('Related topics')+'<div class="guidegrid">'+more.map(guideCard).join('')+'</div></div>':'')+'</div>'
@@ -335,7 +327,7 @@ function search(){
  let field=$('#finder');field.focus()
  const run=()=>{
  let q=field.value.trim(),html=''
- let groups=q?[['Pages',[{name:'Floor plan demo · Modern Farmhouse',id:'farmhouse',lead:'3D walkthrough import'},{name:'Early web prototype',id:'prototype',lead:'play browser house walk first version'},...routes.map(([id,name])=>({name,id}))]],['Game modes',GAMES],['Field guide',GUIDES],['Styles',STYLES],['Furniture',DB.items],['Finishes',DB.finishes]]:[['Popular',[
+ let groups=q?[['Pages',[{name:'Floor plan demo · Modern Farmhouse',id:'farmhouse',lead:'video 3D walkthrough import'},{name:'Early web prototype',id:'prototype',lead:'play browser house walk first version'},...routes.map(([id,name])=>({name,id}))]],['Game modes',GAMES],['Field guide',GUIDES],['Styles',STYLES],['Furniture',DB.items],['Finishes',DB.finishes]]:[['Popular',[
  {name:'Modern Farmhouse demo',id:'farmhouse'},GAMES[0],GUIDES[0],STYLES[3],refs['furniture/sofa_02']]]]
  for(let [label,list]of groups){
   let rows=list.filter(x=>!q||matches([lookup(x),x.lead,x.intro,x.category,x.steps?guideText(x):''].join(' '),q))
@@ -441,17 +433,6 @@ document.addEventListener('click',e=>{
  case 'tour':{let node=$('.tour');node.nextElementSibling.remove();node.outerHTML=tour(+val);break}
  case 'season':$('#season').src='art/'+val+'.webp';$('#season').alt='Grounds in '+val;$$('button',el.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===el));break
  case 'group':jump={group:val};go('catalogue/furniture');break
- case 'expandPlan':{
-  const still=$('[data-still]')
-  popup(still.alt,'<div class="planLarge"><img src="'+still.getAttribute('src')+'" alt="'+still.alt+'"></div>','wide drawing')
-  let panel=$('.planLarge'),drag=null
-  $('img',panel).draggable=false
-  panel.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=[e.clientX,e.clientY,panel.scrollLeft,panel.scrollTop];panel.setPointerCapture(e.pointerId)}
-  panel.onpointermove=e=>{if(drag){panel.scrollLeft=drag[2]+drag[0]-e.clientX;panel.scrollTop=drag[3]+drag[1]-e.clientY}}
-  panel.onpointerup=panel.onpointercancel=panel.onlostpointercapture=()=>{drag=null}
-  panel.scrollLeft=(panel.scrollWidth-panel.clientWidth)/2;panel.scrollTop=(panel.scrollHeight-panel.clientHeight)/2
-  break
- }
  case 'openFarm':go('farmhouse');break
  case 'star':case 'compare': itemToggle(el.dataset.key,key);break
  case 'remove':itemToggle(val,'compare');break

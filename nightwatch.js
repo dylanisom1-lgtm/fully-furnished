@@ -32,7 +32,7 @@ function nightwatch(g){
  stopViewer=()=>{stopClips();stopHero();document.body.classList.remove('onNight')}
 }
 // The film drifts slower than the page and the title rises ahead of it. The sections slide up over both.
-function nightHero(){
+function nightHero(fade=true){
  const hero=$('.nightHero'),film=$('.heroFilm'),video=$('.heroFilm video'),words=$('.heroWords'),play=$('[data-action="film"]')
  let frame=0,held=false
  const show=()=>{const on=!video.paused,label=on?'Pause background video':'Play background video';play.innerHTML=icon(on?'Pause':'Play');play.setAttribute('aria-label',label);play.title=label}
@@ -42,7 +42,7 @@ function nightHero(){
   if(calm.matches){film.style.transform=words.style.transform='';words.style.opacity='';return}
   film.style.transform='translate3d(0,'+(y*.42).toFixed(1)+'px,0) scale('+(1.04+t*.1).toFixed(4)+')'
   words.style.transform='translate3d(0,'+(y*.16).toFixed(1)+'px,0)'
-  words.style.opacity=Math.max(0,1-t*1.5).toFixed(3)
+  if(fade)words.style.opacity=Math.max(0,1-t*1.5).toFixed(3)
  }
  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(move)}
  const start=()=>{autoplay(video)}
@@ -53,7 +53,8 @@ function nightHero(){
   const label=video.muted?'Turn sound on':'Turn sound off';b.innerHTML=icon(video.muted?'VolumeOff':'Volume2');b.setAttribute('aria-label',label);b.title=label
   if(!video.muted&&video.paused){held=false;start()}
  }
- $('[data-action="nightDown"]').onclick=()=>scrollTo({top:hero.offsetHeight,behavior:calm.matches?'auto':'smooth'})
+ const down=$('[data-action="nightDown"]')
+ if(down)down.onclick=()=>scrollTo({top:hero.offsetHeight,behavior:calm.matches?'auto':'smooth'})
  const eye=new IntersectionObserver(([x])=>{if(!x.isIntersecting)video.pause();else if(!held)start()},{threshold:.05})
  eye.observe(hero);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll)
  move();show()
