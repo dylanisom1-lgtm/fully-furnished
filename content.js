@@ -1,3 +1,5 @@
+// The field guide stays hidden until people can play the game. Set this to true to bring back its pages, menu link, search results and buttons.
+const GUIDE_LIVE=false
 const GAMES=[
  ['nightwatch','Nightwatch','Survival','Moon','defend','Zombies are coming through the windows. You have thirty seconds to prepare and two minutes to survive.',
  'A window breaks in the dining room. The bookcase can slow the zombies down, but you still need a way out. Move furniture, listen for the next breach and keep a route open.',

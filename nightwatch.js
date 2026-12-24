@@ -25,7 +25,7 @@ function nightwatch(g){
  '<section class="nightRow flip"><div class="nightCopy"><h2>Aim for the head</h2><p>Where you hit a zombie matters.</p>'+
  facts([['Head','Kills it'],['Knee','Drops it to the floor, still crawling'],['Body','Does nothing']])+'</div>'+clip('garage','Shooting a zombie in the knee, then in the head')+'</section>'+
  '</div></div></div>'+
- '<div class="shell page nightEnd"><div class="nightMore"><div><p>Play it in your own house. Nightwatch is designed for any floor plan you import.</p><p>Nightwatch is a prototype, so rules and controls may change. It contains zombie violence and blood. You can turn the blood off.</p></div><div class="actions flat">'+a('guide/survival','Survival guide and controls','btn','BookOpen')+a('guide/barricade','Build a barricade','btn outline','ShieldHalf')+'</div></div>'+
+ '<div class="shell page nightEnd"><div class="nightMore"><div><p>Play it in your own house. Nightwatch is designed for any floor plan you import.</p><p>Nightwatch is a prototype, so rules and controls may change. It contains zombie violence and blood. You can turn the blood off.</p></div>'+(GUIDE_LIVE?'<div class="actions flat">'+a('guide/survival','Survival guide and controls','btn','BookOpen')+a('guide/barricade','Build a barricade','btn outline','ShieldHalf')+'</div>':'')+'</div>'+
  '<section class="section divider">'+blockTitle('More ways to play')+'<div class="guidegrid">'+[1,2,3].map(i=>gameCard(GAMES[(GAMES.indexOf(g)+i)%GAMES.length])).join('')+'</div></section></div>'
  document.body.classList.add('onNight')
  const stopClips=watchClips(),stopHero=nightHero()

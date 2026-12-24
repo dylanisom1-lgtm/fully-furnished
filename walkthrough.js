@@ -41,7 +41,7 @@ function traceView(step=0){
 function walkthrough(g){
  const row=(n,title,text,art,flip)=>'<section class="walkRow'+(flip?' flip':'')+'"><div><span class="walkNo">'+n+'</span><h2>'+title+'</h2>'+text.map(t=>'<p>'+t+'</p>').join('')+'</div>'+art+'</section>'
  const pic=(file,alt,cap)=>still(file,alt,cap)
- main.innerHTML='<div class="shell page walk">'+crumbs([['home','Home'],['guide','Field guide'],['',g.name]])+heading('Floor plan generator',g.name,'Follow the Modern Farmhouse from two sheets of line drawings to a house you can walk through.')+
+ main.innerHTML='<div class="shell page walk">'+crumbs([['home','Home'],GUIDE_LIVE?['guide','Field guide']:['farmhouse','Floor plan demo'],['',g.name]])+heading('Floor plan generator',g.name,'Follow the Modern Farmhouse from two sheets of line drawings to a house you can walk through.')+
  '<section id="trace"><div class="seg traceTabs">'+traceSteps().map((s,i)=>keybtn('trace:'+i,s[0])).join('')+'</div><div class="traceStage" data-step="0">'+photo('plan1','Main floor plan of the Modern Farmhouse',true)+traceMarks()+'</div><div class="traceFoot"><div class="traceNote" aria-live="polite"></div><div class="row">'+ib('trace:0','ChevronLeft','Previous step','','data-nav="-1"')+ib('trace:1','ChevronRight','Next step','','data-nav="1"')+'</div></div></section>'+
  '<div class="walkRows">'+
  row(6,'Check the size',['The game estimates scale from clues such as wall thickness, door widths and stair spacing. A drawing with unusual proportions can throw it off.','So measure one wall you know. Your measurement replaces the estimate and stays fixed. Check a second wall across the plan to be sure.'],pic('guide-roommap','The import screen with mapped rooms','The import screen lists each room it found. Click one to change it.'))+
@@ -50,11 +50,11 @@ function walkthrough(g){
  row(9,'Add the outside spaces',['Thin lines outside the walls can be porches, decks or balconies. The game looks for posts, railings and boards to work out which.','It can follow a curved balcony or a deck with angled corners.'],'<div class="walkPair">'+pic('guide-balcony','A curved balcony on columns','A curved balcony from another plan.')+pic('guide-deck','An angled deck with a pavilion','A deck with angled corners and a pavilion.')+'</div>',true)+
  row(10,'Put a roof on it',['A floor plan rarely shows the roof, so the game makes a reasonable guess from the shape of the house. It chooses gables, hips or a mix and works out where the slopes meet.','If you know what the roof should look like, pick the type yourself or draw each section.'],pic('walk-house','The finished Modern Farmhouse exterior','The finished farmhouse.'))+
  '</div>'+
- '<section class="lesson walkTips"><h3>Before you import</h3><div class="tipGrid">'+[
+ (GUIDE_LIVE?'<section class="lesson walkTips"><h3>Before you import</h3><div class="tipGrid">'+[
   ['Good plans','Straight, clean and one floor to a sheet. PDF, PNG, JPEG, BMP and TIFF files up to 100 MB all work.'],
   ['Two floors on one page','Add a second copy of the page and crop each copy to one floor.'],
   ['Phone photos','Use a flat scan if you can. The game can turn a sideways page but can’t fix one photographed at an angle.'],
-  ['Always walk it','Check every door and stair in Walk. The result is a game model. Don’t use it to plan real construction.']].map(([h,t])=>'<div><h4>'+h+'</h4><p>'+t+'</p></div>').join('')+'</div></section>'+
- '<section class="section"><div class="actions flat">'+a('farmhouse','Watch the farmhouse being built','btn','CirclePlay')+a('guide/import','Import your own plan','btn outline','ScanLine')+a('guide/fixes','Fix a problem','btn outline','Wrench')+'</div></section></div>'
+  ['Always walk it','Check every door and stair in Walk. The result is a game model. Don’t use it to plan real construction.']].map(([h,t])=>'<div><h4>'+h+'</h4><p>'+t+'</p></div>').join('')+'</div></section>':'')+
+ '<section class="section"><div class="actions flat">'+a('farmhouse','Watch the farmhouse being built','btn','CirclePlay')+(GUIDE_LIVE?a('guide/import','Import your own plan','btn outline','ScanLine')+a('guide/fixes','Fix a problem','btn outline','Wrench'):'')+'</div></section></div>'
  traceView(0)
 }

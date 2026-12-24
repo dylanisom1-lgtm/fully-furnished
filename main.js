@@ -10,7 +10,7 @@ const keybtn=(action,text,cls='',ic='',attr='')=>'<button type="button" class="'
 const ib=(action,ic,label,cls='',attr='')=>keybtn(action,'','iconbtn '+cls,ic,'aria-label="'+label+'" title="'+label+'" '+attr)
 const blockTitle=(title,lead='')=>'<div class="subhead"><h2>'+title+'</h2>'+(lead?'<p>'+lead+'</p>':'')+'</div>'
 const mark='<a class="logo" href="#home"><img alt="" src="mark.svg">Fully Furnished</a>'
-const routes=[['home','Home'],['studio','Studio'],['modes','Game modes'],['catalogue','Catalogue'],['guide','Field guide']]
+const routes=[['home','Home'],['studio','Studio'],['modes','Game modes'],['catalogue','Catalogue'],...(GUIDE_LIVE?[['guide','Field guide']]:[])]
 const inv={furniture:DB.items,finishes:DB.finishes,styles:STYLES}
 const tabs={furniture:'Furniture',finishes:'Finishes',styles:'Styles'}
 const slug=(v)=>v.replace(/[^a-z0-9]/gi,'-')
@@ -92,7 +92,7 @@ function studio(){
  main.innerHTML='<div class="shell page">'+heading('Design Studio','Make yourself at home.','Build from a plan, adjust the layout and fill the rooms with pieces that mean something to you.')+
  '<div class="leadfeature">'+photo('main','Cutaway of the showcase home',true)+'<div><div class="kicker">Start with a floor plan</div><h2>See what the game builds.</h2><p>Start from a blank layout, a starter house or a local blueprint. Follow the Modern Farmhouse through import before trying the tools yourself.</p>'+a('farmhouse','Watch the demo','btn','CirclePlay')+'</div></div>'+
  '<section class="section">'+blockTitle('One kitchen, twelve styles','The same room, finished twelve ways. Pick a style to see the cabinets, counters, tile and floor change.')+kitchens(3)+'</section>'+
- '<section class="divider section">'+blockTitle('Choose a project')+'<div class="guidegrid">'+['rooms','finish','furniture','kitchens','automatic','outside'].map(id=>guideCard(GUIDES.find(g=>g.id===id))).join('')+'</div></section>'+
+ (GUIDE_LIVE?'<section class="divider section">'+blockTitle('Choose a project')+'<div class="guidegrid">'+['rooms','finish','furniture','kitchens','automatic','outside'].map(id=>guideCard(GUIDES.find(g=>g.id===id))).join('')+'</div></section>':'')+
  '<div class="leadfeature"><div><div class="kicker">The original site</div><h2>A change of season.</h2><p>Look at the same grounds in two seasons. The garden changes while your design stays put.</p><div class="seg">'+keybtn('season:spring','Spring','','TreeDeciduous','aria-pressed="true"')+keybtn('season:winter','Winter','','TreePine','aria-pressed="false"')+'</div></div><img id="season" src="art/spring.webp" alt="Grounds in spring"></div>'+
  '<section class="section">'+prototypeTeaser()+'</section></div>'
  loadKitchens()
@@ -212,7 +212,7 @@ function detailPage(x){
  main.innerHTML='<div class="shell page">'+crumbs([['home','Home'],...(fromArea?[['catalogue/finishes','Finishes'],[before,x.area]]:[[before,before.startsWith('saved')?'Saved':tabs[x.type]]]),['',x.name]])+
  '<div class="product"><div class="artbox">'+itemArt(x)+star(x)+'</div><div><div class="kicker">'+escapeText(groupName(x)||'Architectural style')+'</div><h1>'+escapeText(x.name)+'</h1>'+
  (isStyle?'<p>'+x.desc+'</p>':'')+'<div class="actions">'+compareButton(x)+(isStyle?keybtn('browseStyle:'+x.n,'Matching finishes','btn','Palette'):measurement())+'</div>'+details(x)+
- '<p class="note">'+(isStyle?'The kitchen shows one in-game combination. Signature choices reflect the game’s style scores.':x.type==='furniture'?'Dimensions and handling are estimates at the original size. Placement can affect reach.':'Samples illustrate catalogue choices. Visibility and automatic placement depend on the room, clearance and property type.')+'</p>'+a('guide/'+guide,'Read the guide','plainlink','BookOpen')+'</div></div>'+
+ '<p class="note">'+(isStyle?'The kitchen shows one in-game combination. Signature choices reflect the game’s style scores.':x.type==='furniture'?'Dimensions and handling are estimates at the original size. Placement can affect reach.':'Samples illustrate catalogue choices. Visibility and automatic placement depend on the room, clearance and property type.')+'</p>'+(GUIDE_LIVE?a('guide/'+guide,'Read the guide','plainlink','BookOpen'):'')+'</div></div>'+
  (related.length?'<section class="section">'+blockTitle(isStyle?'Explore this palette':'You may also like')+'<div class="cards mini">'+related.slice(0,4).map(itemCard).join('')+'</div></section>':'')+'</div>'
 }
 const filterState={q:'',category:'',kind:'',use:'',style:'',sort:'',page:1}
@@ -355,8 +355,8 @@ function search(){
  let field=$('#finder');field.focus()
  const run=()=>{
  let q=field.value.trim(),html=''
- let groups=q?[['Pages',[{name:'Floor plan demo · Modern Farmhouse',id:'farmhouse',lead:'video 3D walkthrough import'},{name:'Early web prototype',id:'prototype',lead:'play browser house walk first version'},...routes.map(([id,name])=>({name,id}))]],['Game modes',GAMES],['Field guide',GUIDES],['Styles',STYLES],['Furniture',DB.items],['Finishes',DB.finishes]]:[['Popular',[
- {name:'Modern Farmhouse demo',id:'farmhouse'},GAMES[0],GUIDES[0],STYLES[3],refs['furniture/sofa_02']]]]
+ let groups=q?[['Pages',[{name:'Floor plan demo · Modern Farmhouse',id:'farmhouse',lead:'video 3D walkthrough import'},{name:'From drawing to house',id:'guide/generator',lead:'how the floor plan generator reads walls openings rooms stairs roof'},{name:'Early web prototype',id:'prototype',lead:'play browser house walk first version'},...routes.map(([id,name])=>({name,id}))]],['Game modes',GAMES],...(GUIDE_LIVE?[['Field guide',GUIDES]]:[]),['Styles',STYLES],['Furniture',DB.items],['Finishes',DB.finishes]]:[['Popular',[
+ {name:'Modern Farmhouse demo',id:'farmhouse'},GAMES[0],GUIDE_LIVE?GUIDES[0]:{name:'From drawing to house',id:'guide/generator'},STYLES[3],refs['furniture/sofa_02']]]]
  for(let [label,list]of groups){
   let rows=list.filter(x=>!q||matches([lookup(x),x.lead,x.intro,x.category,x.steps?guideText(x):''].join(' '),q))
   if(!rows.length)continue
@@ -377,7 +377,8 @@ function route(){
  let dest=location.hash.slice(1)||'home'
  if(dest==='main'){main.focus();return}
  let [page,type,id]=dest.split('/')
- current=page==='farmhouse'||page==='prototype'?'studio':page
+ if(page==='guide'&&!GUIDE_LIVE&&type!=='generator')page='home'
+ current=page==='farmhouse'||page==='prototype'||page==='guide'&&!GUIDE_LIVE?'studio':page
  if(!['catalogue','saved','guide','modes','studio','farmhouse','prototype','home'].includes(page))current='home'
  topbar()
  let prev=history.state,back=prev?.type&&prev?.filter

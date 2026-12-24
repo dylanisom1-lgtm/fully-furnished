@@ -10,7 +10,7 @@ function farmhouse(){
  title('Floor plan demo')
  main.innerHTML='<div class="night demo"><section class="nightHero"><div class="heroFilm"><video muted loop autoplay playsinline preload="auto" poster="'+artUrl('demo-open')+'" src="'+clipUrl('floorplan')+'" aria-hidden="true" tabindex="-1"></video></div>'+
  '<div class="shell heroWords"><div class="demoTop"><div><div class="kicker">Floor plan demo</div><h1>Modern Farmhouse</h1><p class="lede">Watch the game turn two floor plans into a house you can furnish and walk through.</p></div>'+
- '<div class="actions">'+a('guide/import','Read the import guide','btn','BookOpen')+a('guide/generator','See how it reads a plan','btn outline','ScanLine')+ib('film','Pause','Pause background video')+'</div></div>'+
+ '<div class="actions">'+(GUIDE_LIVE?a('guide/import','Read the import guide','btn','BookOpen'):'')+a('guide/generator','See how it reads a plan',GUIDE_LIVE?'btn outline':'btn','ScanLine')+ib('film','Pause','Pause background video')+'</div></div>'+
  '<ol class="demoSteps">'+DEMO_STEPS.map(([,name,text],i)=>'<li><button type="button" data-step="'+i+'"><span class="demoBar"><i></i></span><b>'+(i+1)+'</b><span class="demoText"><strong>'+name+'</strong><span>'+text+'</span></span></button></li>').join('')+'</ol></div></section></div>'
  document.body.classList.add('onNight')
  const stopHero=nightHero(false),stopSteps=demoSteps()
