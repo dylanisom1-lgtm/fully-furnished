@@ -4,7 +4,7 @@ const GAMES=[
  ['nightwatch','Nightwatch','Survival','Moon','defend','Zombies are coming through the windows. You have thirty seconds to prepare and two minutes to survive.',
  'A window breaks in the dining room. The bookcase can slow the zombies down, but you still need a way out. Move furniture, listen for the next breach and keep a route open.',
  'Shoot, shove and throw the furniture. Running buys distance and gives away your position. Broken lamps can leave you fighting in the dark.',
- 'Survive until the clock runs out. Play in any house, including one you import, or try untimed practice. Damage stays in the round.'],
+ 'Survive until the clock runs out, or try untimed practice. It runs in one test house for now. Damage stays in the round.'],
  ['prop-hunt','Prop Hunt','Hide and seek','Search','piece/ceramic_vase_01','Hide among the things that belong in the house. One hunter knows what’s out of place.',
  'Disguise yourself as something ordinary. A vase among the houseplants could buy you a minute. A second copy of a one-of-a-kind lamp could give the whole game away.',
  'The hunter has a different advantage in every house. How well do they remember what sits on the mantel? Do they know the homeowner never puts a rug in the kitchen?',

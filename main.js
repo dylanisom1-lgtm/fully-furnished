@@ -11,7 +11,7 @@ const keybtn=(action,text,cls='',ic='',attr='')=>'<button type="button" class="'
 const ib=(action,ic,label,cls='',attr='')=>keybtn(action,'','iconbtn '+cls,ic,'aria-label="'+label+'" title="'+label+'" '+attr)
 const blockTitle=(title,lead='')=>'<div class="subhead"><h2>'+title+'</h2>'+(lead?'<p>'+lead+'</p>':'')+'</div>'
 const mark='<a class="logo" href="#home"><img alt="" src="mark.svg">Fully Furnished</a>'
-const routes=[['home','Home'],['studio','Studio'],['modes','Game modes'],['catalogue','Catalogue'],...(GUIDE_LIVE?[['guide','Field guide']]:[])]
+const routes=[['home','Home'],['studio','Studio'],['how','How it works'],['modes','Game modes'],['catalogue','Catalogue'],...(GUIDE_LIVE?[['guide','Field guide']]:[])]
 const inv={furniture:DB.items,finishes:DB.finishes,styles:STYLES}
 const tabs={furniture:'Furniture',finishes:'Finishes',styles:'Styles'}
 const slug=(v)=>v.replace(/[^a-z0-9]/gi,'-')
@@ -49,11 +49,12 @@ function roomTabs(mode='room'){
 }
 function landing(){
  title('')
- main.innerHTML='<section class="hero"><div class="shell heroLayout"><div class="intro"><div class="kicker">A home design sandbox</div><h1>Your floor plan.<br><em>Your playground.</em></h1><p>Upload a floor plan. Fully Furnished builds a 3D home you can walk through, decorate and play in.</p><div class="actions">'+a('farmhouse','See how it works','btn','CirclePlay')+a('modes','Game modes','btn outline','Gamepad2')+'</div></div><div class="showcase"><div id="model">'+scene()+'</div><div class="seg heroSwitch" aria-label="Dining room view">'+roomTabs()+'</div></div></div></section>'+
+ main.innerHTML='<section class="hero"><div class="shell heroLayout"><div class="intro"><div class="kicker">A home design sandbox</div><h1>Your floor plan.<br><em>Your playground.</em></h1><p>Upload a floor plan. Fully Furnished builds a 3D home you can walk through, decorate and play in.</p><div class="actions">'+a('how','See how it works','btn','House')+a('modes','Game modes','btn outline','Gamepad2')+'</div></div><div class="showcase"><div id="model">'+scene()+'</div><div class="seg heroSwitch" aria-label="Dining room view">'+roomTabs()+'</div></div></div></section>'+
  '<section class="split-section" id="farm"><div class="shell dual"><div class="introMini"><div class="kicker">The floor plan generator</div><h2>From drawing to <em>doorway.</em></h2><p>Watch the game build a two-story home from a pair of floor plans, then step inside and look around.</p>'+a('farmhouse','Watch the demo','btn','CirclePlay')+'</div><a class="teaser" href="#farmhouse" aria-label="Watch the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a></div></section>'+
  '<section class="shell section"><div class="headrow"><div><div class="kicker">The showcase home</div><h2>Make it feel like <em>yours.</em></h2></div>'+a('studio','Explore Studio','btn outline','House')+'</div>'+tour()+'</section>'+
+ tenants(a('how','See what’s planned','btn'))+
  '<section class="shell section">'+prototypeTeaser()+'</section>'+
- '<section class="dark section"><div class="shell"><div class="headrow"><div><div class="kicker">Game modes</div><h2>Any house, many games.</h2></div>'+a('modes','All game modes','btn pale','Gamepad2')+'</div><div class="featureModes">'+[GAMES[0],GAMES[3],GAMES[2]].map(gameCard).join('')+'</div></section>'+
+ '<section class="dark section"><div class="shell"><div class="headrow"><div><div class="kicker">Game modes</div><h2>Any house, many games.</h2></div>'+a('modes','All game modes','btn pale','Gamepad2')+'</div><div class="featureModes">'+['moving-day','cat-proofing','nightwatch'].map(id=>gameCard(GAMES.find(g=>g.id===id))).join('')+'</div></section>'+
  '<section class="shell section"><div class="headrow"><div><div class="kicker">The catalogue</div><h2>Find the right piece.</h2></div>'+a('catalogue','Browse catalogue','btn outline','Library')+'</div><div class="cards mini">'+['modern_arm_chair_01','it_kitchen_table_023','potted_plant_01','home_shelf'].map(id=>itemCard(refs['furniture/'+id])).join('')+'</div></section>'
 }
 const tourViews=[['lounge','Living room','Leather recliners, an oak floor and a long view through to the dining table.','Armchairs'],['dinein','Dining room','A trestle table, six spindle chairs and a spot for the cat.','Dining'],['showcase-kitchen','Kitchen','Timber cabinets wrap the corner beside the refrigerator.','Appliances'],['front','Front garden','Follow the driveway past the trees and up to the front steps.',''],['patio','Deck','Step outside the dining room and look over the garden.','']]
@@ -107,17 +108,18 @@ function modeArt(g,fast=false){
 function gameCard(g){
  return '<a class="gamecard" href="#modes/'+g.id+'"><div class="gamepic">'+modeArt(g)+'</div><h3>'+g.name+'</h3><p>'+g.lead+'</p><small>'+g.type+' · '+(g.id==='nightwatch'?'Prototype':'To come')+'</small></a>'
 }
-// Nightwatch leads the page because it can be played. The other modes share one list: choosing a name shows its picture and rules.
+// The ideas share one list: choosing a name shows its picture and rules. Nightwatch, the only one with a prototype, follows them.
 const wideList=matchMedia('(min-width:901px)')
 function modes(g){
  title(g?g.name:'Game modes')
  if(g?.id==='nightwatch'){nightwatch(g);return}
  const [night,...ideas]=GAMES
  main.innerHTML='<div class="shell page modesPage"><div class="pagehead"><h1>Game modes</h1><p class="lede">Every mode is designed to be played in any house, including the floor plans you import.</p></div>'+
- '<section class="nightCard">'+clip('dark','A zombie knocking out two lamps in the living room')+'<div><div class="kicker">Prototype</div><h2>'+night.name+'</h2><p>'+night.lead+'</p>'+a('modes/nightwatch','See Nightwatch','btn','Moon')+'</div></section>'+
  '<section class="ideas" id="ideas"><div class="subhead"><h2>On the drawing board</h2><p>Ideas for modes to come. Rules may change.</p></div><div class="ideaList">'+
  ideas.map(x=>'<h3><button type="button" data-action="idea:'+x.id+'" aria-controls="idea-'+x.id+'" aria-expanded="false"><span>'+x.name+'</span><small>'+x.type+'</small></button></h3>'+
-  '<div class="idea" id="idea-'+x.id+'">'+modeArt(x)+'<p class="ideaLead">'+x.lead+'</p><p>'+x.intro+'</p><p>'+x.detail+'</p><p class="ideaGoal"><strong>The goal</strong>'+x.goal+'</p></div>').join('')+'</div></section></div>'
+  '<div class="idea" id="idea-'+x.id+'">'+modeArt(x)+'<p class="ideaLead">'+x.lead+'</p><p>'+x.intro+'</p><p>'+x.detail+'</p><p class="ideaGoal"><strong>The goal</strong>'+x.goal+'</p></div>').join('')+'</div></section>'+
+ '<section class="playable"><div class="subhead"><h2>The first one we’re testing</h2></div>'+
+ '<section class="nightCard">'+clip('dark','A zombie knocking out two lamps in the living room')+'<div><div class="kicker">Prototype</div><h2>'+night.name+'</h2><p>'+night.lead+'</p>'+a('modes/nightwatch','See Nightwatch','btn','Moon')+'</div></section>'+'</section></div>'
  showIdea(g||(wideList.matches?ideas[0]:null))
  const stopClips=watchClips(),fill=()=>{if(wideList.matches&&!$('.idea.open'))showIdea(ideas[0])}
  wideList.addEventListener('change',fill)
@@ -190,8 +192,11 @@ function star(x){return ib('star','Heart',(saved.has(x.key)?'Remove from saved':
 function compareButton(x){const on=compare.includes(x.key);return keybtn('compare',on?'Comparing':'Compare','choice'+(on?' selected':''),on?'Check':'Columns2','data-key="'+x.key+'" aria-pressed="'+on+'"')}
 const cardSize=x=>x.size.map(n=>Math.round(n*(metric?2.54:1))).join(' × ')+(metric?' cm':' in')
 function compareIcon(x){const on=compare.includes(x.key);return ib('compare',on?'Check':'Columns2',on?'Remove from comparison':'Compare','cmp'+(on?' selected':''),'data-key="'+x.key+'" aria-pressed="'+on+'"')}
+// These choices can be picked and saved in the game, but the house doesn't change yet. Take a group out of the list once it works.
+const TO_COME={'Roof shape':'roof','Roof pitch':'roof','Stair layout':'stairs','Stair construction':'stairs','Interior railing':'stairs','Tread finish':'stairs'}
+const toCome=x=>x.type==='finishes'&&TO_COME[x.group]
 function itemCard(x){
- const caption=x.type==='furniture'?cardSize(x):x.type==='finishes'?x.group:x.tag
+ const caption=x.type==='furniture'?cardSize(x):x.type==='finishes'?x.group+(toCome(x)?' · To come':''):x.tag
  return '<article class="card"><a class="openItem" href="#catalogue/'+x.key+'"><div class="artbox">'+itemArt(x)+'</div><div class="info"><h3>'+escapeText(x.name)+'</h3><span>'+escapeText(caption)+'</span></div></a><div class="cardTools">'+star(x)+compareIcon(x)+'</div></article>'
 }
 function measurement(){return '<div class="seg unit">'+['in','cm'].map((t,i)=>keybtn('unit:'+t,t,'','','aria-pressed="'+(metric===!!i)+'"')).join('')+'</div>'}
@@ -228,7 +233,7 @@ function detailPage(x){
  main.innerHTML='<div class="shell page">'+crumbs([['home','Home'],...(fromArea?[['catalogue/finishes','Finishes'],[before,x.area]]:[[before,before.startsWith('saved')?'Saved':tabs[x.type]]]),['',x.name]])+
  '<div class="product"><div class="artbox">'+itemArt(x)+star(x)+'</div><div><div class="kicker">'+escapeText(groupName(x)||'Architectural style')+'</div><h1>'+escapeText(x.name)+'</h1>'+
  (isStyle?'<p>'+x.desc+'</p>':'')+'<div class="actions">'+compareButton(x)+(isStyle?keybtn('browseStyle:'+x.n,'Matching finishes','btn','Palette'):measurement())+'</div>'+details(x)+
- '<p class="note">'+(isStyle?'The kitchen shows one in-game combination. Signature choices reflect the game’s style scores.':x.type==='furniture'?'Dimensions and handling are estimates at the original size. Placement can affect reach.':'Samples illustrate catalogue choices. Visibility and automatic placement depend on the room, clearance and property type.')+'</p>'+(GUIDE_LIVE?a('guide/'+guide,'Read the guide','plainlink','BookOpen'):'')+'</div></div>'+
+ '<p class="note">'+(isStyle?'The kitchen shows one in-game combination. Signature choices reflect the game’s style scores.':x.type==='furniture'?'Dimensions and handling are estimates at the original size. Placement can affect reach.':toCome(x)?'To come. You can choose this in the game, but it doesn’t change the house yet. For now, the floor plan decides the '+toCome(x)+'.':'Samples illustrate catalogue choices. Visibility and automatic placement depend on the room, clearance and property type.')+'</p>'+(GUIDE_LIVE?a('guide/'+guide,'Read the guide','plainlink','BookOpen'):'')+'</div></div>'+
  (related.length?'<section class="section">'+blockTitle(isStyle?'Explore this palette':'You may also like')+'<div class="cards mini">'+related.slice(0,4).map(itemCard).join('')+'</div></section>':'')+'</div>'
 }
 const filterState={q:'',category:'',kind:'',use:'',style:'',sort:'',page:1}
@@ -412,7 +417,7 @@ function route(){
  let [page,type,id]=dest.split('/')
  if(page==='guide'&&!GUIDE_LIVE&&type!=='generator')page='home'
  current=page==='farmhouse'||page==='prototype'||page==='guide'&&!GUIDE_LIVE?'studio':page
- if(!['catalogue','saved','guide','modes','studio','farmhouse','prototype','home'].includes(page))current='home'
+ if(!['catalogue','saved','guide','modes','studio','how','farmhouse','prototype','home'].includes(page))current='home'
  topbar()
  let prev=history.state,back=prev?.type&&prev?.filter
  if(back)filter={...prev.filter}
@@ -426,6 +431,7 @@ function route(){
  else if(page==='farmhouse')farmhouse()
  else if(page==='prototype')prototype()
  else if(page==='studio')studio()
+ else if(page==='how')how()
  else landing()
  if(jump?.group&&$('.sideList')){filter.category=jump.group;filter.page=1;results()}
  if(jump?.query){let t=$('#catalogSearch')||$('#topic');if(t){t.value=jump.query;t.dispatchEvent(new Event('input'))}}
@@ -522,6 +528,7 @@ document.addEventListener('click',e=>{
  case 'cat':filter.category=val;filter.page=1;results();toListTop();break
  case 'openSearch':{const on=$('.listing').classList.toggle('searchOpen');el.setAttribute('aria-expanded',on);if(on)$('#catalogSearch').focus();else if(filter.q){$('#catalogSearch').value='';filter.q='';filter.page=1;results()}break}
  case 'idea':pickIdea(val,el);break
+  case 'rule':showRule(val);break
  case 'unit':metric=val==='cm';try{localStorage.ffUnits=val}catch{};if($('#resultList')){results();if($('.unit'))$('.unit').outerHTML=measurement()}else{let [_,u,k]=location.hash.split('/');detailPage(refs[u+'/'+k])}break
  case 'search':search();break
  case 'moreResults':jump={query:$('#finder').value};go(val==='Field guide'?'guide':'catalogue/'+val.toLowerCase());break
