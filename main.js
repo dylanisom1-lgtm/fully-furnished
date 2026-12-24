@@ -60,13 +60,42 @@ function tour(idx=0){
  let [file,name,desc,item]=tourViews[idx]
  return '<div class="tour">'+photo(file,name)+'<div class="tourlabel"><h3>'+name+'</h3><p>'+desc+'</p>'+(item?keybtn('group:'+item,'Browse '+(item==='Dining'?'dining tables':item.toLowerCase()),'btn pale','Plus'):'')+'</div><div class="tourkeys">'+ib('tour:'+(idx+4)%5,'ChevronLeft','Previous view')+ib('tour:'+(idx+1)%5,'ChevronRight','Next view')+'</div></div><div class="tourTabs">'+tourViews.map((t,i)=>keybtn('tour:'+i,t[1],i===idx?'active':'','','aria-pressed="'+(i===idx)+'"')).join('')+'</div>'
 }
+// One kitchen in all twelve styles. The pictures are the style photographs with the game's on-screen hints removed.
+const kitchenPic=n=>artUrl('kitchen-'+String(n+1).padStart(2,'0'))
+const kitchenText=s=>'<div><h3>'+s.name+'</h3><p>'+s.tag+'</p></div>'+a('catalogue/'+s.key,'See the '+s.name+' style','btn outline','Palette')
+function kitchens(n){
+ const s=STYLES[n]
+ return '<div class="kitchen" data-style="'+n+'"><div class="kitchenView"><img src="'+kitchenPic(n)+'" alt="The kitchen in '+s.name+' style"><img alt="" aria-hidden="true"><span class="status">'+s.name+'</span><div class="tourkeys">'+ib('kitchen:prev','ChevronLeft','Previous style')+ib('kitchen:next','ChevronRight','Next style')+'</div></div>'+
+ '<div class="tourTabs" role="group" aria-label="Kitchen style">'+STYLES.map((x,i)=>keybtn('kitchen:'+i,x.name,i===n?'active':'','','aria-pressed="'+(i===n)+'"')).join('')+'</div><div class="kitchenText" aria-live="polite">'+kitchenText(s)+'</div></div>'
+}
+async function showKitchen(val){
+ const box=$('.kitchen'),was=+box.dataset.style,n=val==='prev'?(was+STYLES.length-1)%STYLES.length:val==='next'?(was+1)%STYLES.length:+val,s=STYLES[n]
+ if(n===was)return
+ box.dataset.style=n
+ $$('.tourTabs button',box).forEach((b,i)=>{b.classList.toggle('active',i===n);b.setAttribute('aria-pressed',i===n)})
+ $('.status',box).textContent=s.name;$('.kitchenText',box).innerHTML=kitchenText(s)
+ // Load the new picture underneath, then fade the old one away.
+ const [front,back]=$$('.kitchenView img',box)
+ back.src=kitchenPic(n)
+ try{await back.decode()}catch{}
+ if(+box.dataset.style!==n||!box.isConnected)return
+ back.alt='The kitchen in '+s.name+' style';back.removeAttribute('aria-hidden')
+ front.alt='';front.setAttribute('aria-hidden','true');front.before(back)
+}
+function loadKitchens(){
+ const eye=new IntersectionObserver(([x])=>{if(x.isIntersecting){eye.disconnect();STYLES.forEach((_,i)=>{new Image().src=kitchenPic(i)})}},{rootMargin:'300px'})
+ eye.observe($('.kitchen'))
+ stopViewer=()=>eye.disconnect()
+}
 function studio(){
  title('Design Studio')
  main.innerHTML='<div class="shell page">'+heading('Design Studio','Make yourself at home.','Build from a plan, adjust the layout and fill the rooms with pieces that mean something to you.')+
  '<div class="leadfeature">'+photo('main','Cutaway of the showcase home',true)+'<div><div class="kicker">Start with a floor plan</div><h2>See what the game builds.</h2><p>Start from a blank layout, a starter house or a local blueprint. Follow the Modern Farmhouse through import before trying the tools yourself.</p>'+a('farmhouse','Watch the demo','btn','CirclePlay')+'</div></div>'+
- '<section class="section">'+prototypeTeaser()+'</section>'+
+ '<section class="section">'+blockTitle('One kitchen, twelve styles','The same room, finished twelve ways. Pick a style to see the cabinets, counters, tile and floor change.')+kitchens(3)+'</section>'+
  '<section class="divider section">'+blockTitle('Choose a project')+'<div class="guidegrid">'+['rooms','finish','furniture','kitchens','automatic','outside'].map(id=>guideCard(GUIDES.find(g=>g.id===id))).join('')+'</div></section>'+
- '<div class="leadfeature"><div><div class="kicker">The original site</div><h2>A change of season.</h2><p>Look at the same grounds in two seasons. The garden changes while your design stays put.</p><div class="seg">'+keybtn('season:spring','Spring','','TreeDeciduous','aria-pressed="true"')+keybtn('season:winter','Winter','','TreePine','aria-pressed="false"')+'</div></div><img id="season" src="art/spring.webp" alt="Grounds in spring"></div></div>'
+ '<div class="leadfeature"><div><div class="kicker">The original site</div><h2>A change of season.</h2><p>Look at the same grounds in two seasons. The garden changes while your design stays put.</p><div class="seg">'+keybtn('season:spring','Spring','','TreeDeciduous','aria-pressed="true"')+keybtn('season:winter','Winter','','TreePine','aria-pressed="false"')+'</div></div><img id="season" src="art/spring.webp" alt="Grounds in spring"></div>'+
+ '<section class="section">'+prototypeTeaser()+'</section></div>'
+ loadKitchens()
 }
 const settings={
  'nightwatch':'nw-hero','prop-hunt':'dining','moving-day':'approach','cat-proofing':'dinein','floor-is-lava':'living','burgle':'cinema','lights-out':'bedroom','tiny-tenants':'lounge','home-alone-together':'main','interior-design-showdown':'walk','security-deposit':'joinery','midnight-snack':'showcase-kitchen'
@@ -430,6 +459,7 @@ document.addEventListener('click',e=>{
  case 'menu':{let pop=$('#mobilelinks');pop.hidden=!pop.hidden;el.setAttribute('aria-expanded',!pop.hidden);el.innerHTML=icon(pop.hidden?'Menu':'X');break}
  case 'scene':$('#model').innerHTML=scene(val);$$('.heroSwitch button').forEach(v=>v.setAttribute('aria-pressed',el===v));break
  case 'tour':{let node=$('.tour');node.nextElementSibling.remove();node.outerHTML=tour(+val);break}
+ case 'kitchen':showKitchen(val);break
  case 'season':$('#season').src='art/'+val+'.webp';$('#season').alt='Grounds in '+val;$$('button',el.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===el));break
  case 'group':jump={group:val};go('catalogue/furniture');break
  case 'openFarm':go('farmhouse');break

@@ -206,3 +206,13 @@ tbody th{width:36%}
 .demoTop{gap:14px}
 .demoSteps button{padding-top:11px}.demoText{gap:2px;font-size:.95rem;line-height:1.4}.demoText strong{font-size:1.04rem}.demoSteps b{font-size:1.6rem;min-width:.6em}
 }
+/* Studio kitchen switcher */
+.kitchenView{position:relative;aspect-ratio:1280/740;width:100%;max-height:max(80vh,480px);border-radius:18px;overflow:hidden;background:#cbbfa8}
+.kitchenView img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kitchenView img+img{opacity:0;visibility:hidden;animation:kitchenOut .45s ease}
+@keyframes kitchenOut{from{opacity:1;visibility:visible}to{opacity:0;visibility:visible}}
+.kitchenView .tourkeys{bottom:clamp(14px,2.2vw,28px);right:clamp(14px,2.2vw,28px)}
+.kitchenText{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.kitchenText h3{font:400 clamp(1.7rem,2.4vw,2.3rem)/1.15 var(--head);letter-spacing:-.03em}
+.kitchenText p{margin-top:5px;font-size:1.06rem}
+@media(max-width:760px){.kitchenView{aspect-ratio:1.35;border-radius:14px}.kitchenView .tourkeys{top:auto;bottom:12px;right:12px}}
