@@ -13,23 +13,6 @@
 .howCopy .next .state{display:flex;margin:26px 0 6px}
 .howPic{margin:0;border-radius:16px;overflow:hidden}.howPic img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}
 .howRow .clip{margin:0}
-.dragChart{margin-top:34px;max-width:33em}.dragChart h3{font-size:1rem;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
-.dragChart dl>div{display:grid;grid-template-columns:5.6em 1fr;align-items:center;min-height:31px}
-.dragChart dt{color:var(--ink)}.dragChart dd{display:flex;align-items:center;gap:11px;padding-right:7em;position:relative}
-.dragChart i{height:13px;border-radius:0 4px 4px 0;background:var(--leaf);flex:none}
-.dragChart dd span{font-size:.92rem;color:var(--muted);white-space:nowrap}
-.rings{margin:0}.rings svg{display:block;width:100%;height:auto}
-.ring{fill:#40715114;stroke:var(--leaf);stroke-width:1.5}.ring.r2{fill:var(--forest);stroke:none}
-.rings path{stroke:#8ca394;stroke-width:1;fill:none}.rings text{font-size:16px;font-weight:600;fill:var(--ink)}.rings .far{font-size:14.5px;font-weight:400;fill:var(--muted)}
-.rings figcaption{color:var(--muted);font-size:.95rem;margin-top:12px}
-.howModes{padding-top:clamp(48px,5.6vw,92px);border-top:1px solid var(--line)}
-.howModes h2{max-width:14em}
-.rules{margin-top:36px}.rules .seg{flex-wrap:wrap}
-.ruleBoard ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
-.ruleBoard li{position:relative;display:flex;align-items:center;gap:12px;min-height:66px;border-top:1px solid var(--line);font:400 clamp(1.2rem,1.55vw,1.5rem)/1.2 var(--head);letter-spacing:-.025em;color:var(--forest)}
-.ruleBoard .off{color:#66766d;text-decoration:line-through;text-decoration-thickness:1px}
-.ruleBoard .on svg{color:var(--leaf)}
-.ruleBoard p{margin-top:22px;font-size:1.12rem;color:var(--ink)}
 .tenants{position:relative;isolation:isolate;overflow:hidden;background:#04070b;color:#f4efe2;display:grid;align-items:center;min-height:clamp(480px,46vw,720px);color-scheme:only light}
 .hearth{position:absolute;z-index:-2;top:0;right:-9%;width:82%;height:100%}
 .tenants:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#04070b 27%,#04070bb8 44%,transparent 66%)}
@@ -46,9 +29,6 @@
 @media(max-width:900px){
 .howRow,.howRow.flip{display:block;padding:44px 0}.howRow>:last-child{margin-top:32px}
 .howRow.flip>:first-child{order:0}
-.ruleBoard ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.ruleBoard li{min-height:56px;gap:9px;font-size:1.13rem}
-.rules .seg{display:grid;grid-template-columns:1fr 1fr}.rules .seg button{white-space:normal}
-.dragChart dd{padding-right:6.6em}
 .tenants{display:block;min-height:0}
 .hearth{position:relative;display:block;right:0;width:100%;height:auto;aspect-ratio:1.2}
 .tenants:before{background:linear-gradient(180deg,transparent 0,transparent 30%,#04070b 62%)}

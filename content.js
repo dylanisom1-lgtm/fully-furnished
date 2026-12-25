@@ -50,6 +50,22 @@ const GAMES=[
  'A long detour around the bedrooms might be quieter than the direct route. Whatever you find, you still have to sneak back with it.',
  'Return to bed with the best snack you can get away with.']
 ].map(([id,name,type,icon,pic,lead,intro,detail,goal])=>({id,name,type,icon,pic,lead,intro,detail,goal}))
+// How each mode uses the house: how dangerous it is, the parts that matter most, and what the house does at its worst moment. These are plans and may change.
+const DANGER={deadly:['Deadly','You can die.'],caught:['Caught','You can’t die, but you can lose.'],pestered:['Pestered','Nothing can end your game except the clock.']}
+const MODE_HOUSE={
+ 'nightwatch':['deadly','Weight, sound and light','The zombies find the circuit box.'],
+ 'lights-out':['deadly','Power and light','The storm takes out everything, and the circuit box is your way back.'],
+ 'floor-is-lava':['deadly','Stacking and fire','The lava rises, and the low furniture starts to smoke. One touch of the floor and you lose.'],
+ 'burgle':['caught','Sound, light and storage','The alarm goes off, and only the circuit box can silence it.'],
+ 'prop-hunt':['caught','Sight and storage','The lights go out for a moment. When they come back, something has moved.'],
+ 'midnight-snack':['caught','Sound and light','You open the refrigerator, and it lights up the whole kitchen.'],
+ 'tiny-tenants':['caught','Water and storage','Someone leaves a tap running. At two inches tall, that’s a flood.'],
+ 'home-alone-together':['caught','Everything in the house','Whatever the other team has built for you.'],
+ 'moving-day':['pestered','Weight, floors and water','It starts to rain, and the ramp gets slippery.'],
+ 'cat-proofing':['pestered','Breaking and stacking','The cat discovers the curtains.'],
+ 'security-deposit':['pestered','Breaking, weight, water and fire','One perfect chain reaction pays for everything.'],
+ 'interior-design-showdown':['pestered','Light','The power goes out with a minute left.']
+}
 const STYLES=[
  ['Colonial','Symmetry and painted woodwork','A centered entrance and repeating windows give the exterior a measured rhythm. Look for paneled cabinetry, simple tilework and warm wood floors in the kitchen.'],
  ['Cape Cod','A compact silhouette','A steep roof and a modest footprint frame an unassuming entrance. Pale paint, wood countertops and grooved doors make a small kitchen feel bright.'],

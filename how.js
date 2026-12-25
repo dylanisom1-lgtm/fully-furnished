@@ -1,52 +1,39 @@
-// The How it works page, and the teaser for whatever lives in the house.
-// Each part says how far along it is. Change the state here when that changes: now, proto or later.
+// The How it works page: every system in the house, and how far along it is.
+// Change a state here when the game changes: now, proto or later.
 const STATES={now:'In the game',proto:'In the Nightwatch prototype',later:'Planned'}
 const state=s=>'<span class="state '+s+'">'+STATES[s]+'</span>'
-const howRow=(s,h,text,picture,flip)=>'<section class="howRow'+(flip?' flip':'')+'"><div class="howCopy">'+state(s)+'<h2>'+h+'</h2>'+text+'</div>'+picture+'</section>'
-
-// Floor drag from the game, compared with tile.
-const DRAG=[['Tile',1],['Wood',1.1],['Concrete',1.5],['Carpet',2.6],['Rug',2.9]]
-const dragChart=()=>'<div class="dragChart"><h3>How hard each floor makes it to drag a sofa</h3><dl>'+DRAG.map(([name,n])=>'<div><dt>'+name+'</dt><dd><i style="width:'+(n/2.9*100).toFixed(1)+'%"></i><span>'+(n===1?'Easiest':n+' times tile')+'</span></dd></div>').join('')+'</dl></div>'
-
-// How far a footstep carries, in feet, drawn to scale.
-const STEPS=[['Running',23,'23 ft'],['Walking',10,'10 ft'],['Sneaking',1.35,'about 1 ft']]
-const stepRings=()=>'<figure class="rings"><svg viewBox="0 0 520 400" role="img" aria-label="A running step carries 23 feet, a walking step 10 feet and a sneaking step about 1 foot">'+
- STEPS.map(([name,r],i)=>'<circle class="ring r'+i+'" cx="200" cy="200" r="'+r*8+'"/>').join('')+
- STEPS.map(([name,r,far],i)=>{const y=[70,150,200][i],x=200+Math.sqrt((r*8)**2-(200-y)**2);return '<path d="M'+x.toFixed(1)+' '+y+'H404"/><text x="414" y="'+(y-1)+'">'+name+'</text><text class="far" x="414" y="'+(y+18)+'">'+far+'</text>'}).join('')+
- '</svg><figcaption>How far a footstep carries in the open. Walls and doors muffle it.</figcaption></figure>'
-
-// Which properties of the house each mode would use. These are plans, so they may change.
-const PROPERTIES=['Weight','Floor grip','Noise','Light','Hiding places','Breakables','Value','Food']
-const RULES=[
- ['midnight-snack','Midnight Snack',['Noise','Light','Hiding places','Food'],'Everyone upstairs is a light sleeper, so a creaky detour could cost you the cake.'],
- ['moving-day','Moving Day',['Weight','Floor grip','Breakables'],'No one is chasing you. The sofa is trouble enough.'],
- ['interior-design-showdown','Interior Design Showdown',['Light','Value'],'The judges care how the room looks and what you spent on it.'],
- ['nightwatch','Nightwatch',['Weight','Floor grip','Noise','Light','Hiding places','Breakables'],'Zombies follow the noise and go for the lamps.']
+const SYSTEMS=[
+ ['plan','now','From drawing to house','Import a floor plan and walk through it.'],
+ ['rooms','now','Rooms that fit themselves','Kitchens and bathrooms arrange themselves around your doors and windows.'],
+ ['weight','proto','Weight','Throw a chair, drag a sofa, tip a dresser.'],
+ ['sound','proto','Sound','Every step gives you away. Running is worse.'],
+ ['power','later','Light and power','Lose the lights and someone has to find the circuit box.'],
+ ['fire','later','Fire','It spreads. So do the ridiculous ways to put it out.'],
+ ['water','later','Water','It always finds its way downstairs.'],
+ ['stuff','later','Breaking and storage','Mend a vase, hide in a wardrobe, regret a closet.']
 ]
-const ruleBoard=id=>{
- const [,name,uses,line]=RULES.find(r=>r[0]===id)
- return '<ul>'+PROPERTIES.map(p=>'<li class="'+(uses.includes(p)?'on':'off')+'">'+icon(uses.includes(p)?'Check':'X',17)+p+'<span class="hush"> '+(uses.includes(p)?'counts':'is ignored')+'</span></li>').join('')+'</ul><p>'+line+'</p>'
-}
-const rulePicker=()=>'<div class="rules"><div class="seg" role="group" aria-label="Choose a game mode">'+RULES.map(([id,name],i)=>keybtn('rule:'+id,name,'','','aria-pressed="'+!i+'"')).join('')+'</div><div class="ruleBoard" aria-live="polite">'+ruleBoard(RULES[0][0])+'</div></div>'
-function showRule(id){
- $$('.rules .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.action==='rule:'+id))
- $('.ruleBoard').innerHTML=ruleBoard(id)
-}
-
+const systemList=()=>'<ol class="systemList">'+SYSTEMS.map(([id,s,name,line])=>'<li><a href="#how/'+id+'"><span class="sysName">'+name+'</span><span class="sysLine">'+line+'</span>'+state(s)+'</a></li>').join('')+'</ol>'
+const howRow=(id,s,h,text,picture,flip)=>'<section class="howRow'+(flip?' flip':'')+'" id="sys-'+id+'"><div class="howCopy">'+(s?state(s):'')+'<h2>'+h+'</h2>'+text+'</div>'+picture+'</section>'
+const MEETINGS=[['Fire and water','Steam fills the room, and nobody can see a thing.'],['Water and power','The room goes dark. If you were standing in it, you get very tall hair.'],['Water and weight','A wet floor halves the work of moving a piano. You’ll slide too.'],['Fire and food','The pantry makes popcorn, loudly.'],['Broken glass and sound','Every step crunches.'],['Darkness and the plant','It starts talking.']]
 // The teaser. Something in the fireplace opens its eyes now and then.
 const eye=(x,side)=>'<g transform="translate('+x+' 508)"><g class="lid"><path d="M-11 1C-8-8 5-10 11-2C8 7-5 9-11 1Z" transform="scale('+side+' 1)"/><ellipse class="slit" rx="1.5" ry="6.2"/></g></g>'
-const tenants=(more='',long=false)=>'<section class="tenants"><svg class="hearth" viewBox="0 0 1280 672" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dark fireplace at night, with two eyes looking out of it"><image href="'+artUrl('hearth')+'" width="1280" height="672"/>'+eye(622,1)+eye(662,-1)+'</svg>'+
- '<div class="shell"><div class="tenantWords"><div class="kicker">Coming later</div><h2>You’re not the only one who lives here.</h2><p>First a spoon goes missing. Then the clock turns up in the bathroom.</p>'+
- (long?'<p>Some houses come with tenants. They have their own routines, and they’ll be home for every game you play. Whether they help you could depend on how you’ve treated them.</p>':'')+more+'</div></div></section>'
-
-function how(){
+const tenants=(more='')=>'<section class="tenants"><svg class="hearth" viewBox="0 0 1280 672" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A dark fireplace at night, with two eyes looking out of it"><image href="'+artUrl('hearth')+'" width="1280" height="672"/>'+eye(622,1)+eye(662,-1)+'</svg>'+
+ '<div class="shell"><div class="tenantWords"><div class="kicker">The living house</div><h2>You’re not the only one who lives here.</h2><p>First a spoon goes missing. Then the clock turns up in the bathroom. Some houses come with tenants, and they have opinions about you.</p>'+state('later')+more+'</div></div></section>'
+function how(part){
  title('How it works')
- main.innerHTML='<div class="howPage"><div class="shell page"><div class="pagehead"><h1>One house, with rules of its own.</h1><p class="lede">A sofa should weigh the same whether you’re arranging a room around it or hiding behind it. Here’s what works today and what comes next.</p></div>'+
- howRow('now','From drawing to house','<p>Import a floor plan and the game finds the walls, doors, windows, rooms and stairs, then puts a roof on top. You can correct any of it before you build.</p>'+a('guide/generator','See how it reads a plan','btn outline','ScanLine'),'<a class="teaser" href="#farmhouse" aria-label="Watch the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a>')+
- howRow('now','Rooms that fit themselves','<p>Name a room Kitchen in a house you’ve imported, and cabinets, counters and appliances fit around its doors and windows. Bathrooms do the same.</p><p>Choose a few finishes you love, and the game can match the rest to one of twelve styles.</p>'+a('studio','Try the kitchen styles','btn outline','Palette'),'<figure class="howPic">'+photo('kitchen-04','A fitted kitchen in the Craftsman style')+'</figure>',true)+
- howRow('proto','Everything has weight','<p>A chair flies across the room. A sofa has to be dragged by one end, and the floor you chose decides how well it slides. Tall pieces tip over, light ones stack, and heavy ones can hold a doorway.</p>'+dragChart(),clip('drag','Dragging a sofa across the living room'))+
- howRow('proto','The house gives you away','<p>Light makes you easier to see, and every step makes a sound. Crouch behind the sofa, shut the door or sneak past.</p><p class="next">'+state('later')+'Carpet that softens your footsteps, curtains that hide you and lamps you can switch off.</p>',stepRings(),true)+
- '<section class="howModes"><div class="howCopy">'+state('later')+'<h2>Every game plays by the house’s rules</h2><p>Your furniture and finishes keep the same properties wherever you play. Each game mode picks the ones that matter.</p></div>'+rulePicker()+'</section></div>'+
- tenants('',true)+'</div>'
- stopViewer=watchClips()
+ main.innerHTML='<div class="howPage"><div class="shell page"><div class="pagehead"><h1>One house, with rules of its own.</h1><p class="lede">A sofa weighs the same whether you’re decorating around it or hiding behind it. The house takes its rules seriously, and nothing else.</p></div>'+systemList()+
+ howRow('plan','now','From drawing to house','<p>Import a floor plan and the game finds the walls, doors, windows, rooms and stairs, then puts a roof on top. You can correct any of it before you build.</p>'+a('guide/generator','See how it reads a plan','btn outline','ScanLine'),'<a class="teaser" href="#farmhouse" aria-label="Watch the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a>')+
+ howRow('rooms','now','Rooms that fit themselves','<p>Name a room Kitchen in a house you’ve imported, and cabinets, counters and appliances fit around its doors and windows. Bathrooms do the same.</p><p>Choose a few finishes you love, and the game can match the rest to one of twelve styles.</p>'+a('studio','Try the kitchen styles','btn outline','Palette'),'<figure class="howPic">'+photo('kitchen-04','A fitted kitchen in the Craftsman style')+'</figure>',true)+
+ howRow('weight','proto','Everything has weight','<p>A chair flies across the room. A sofa has to be dragged by one end. Tall pieces tip over, light ones stack, and heavy ones can hold a doorway.</p><p>In Studio you can move anything you like. In Nightwatch, you’re only as strong as a person.</p>',clip('drag','Dragging a sofa across the living room'))+
+ howRow('sound','proto','Your floors talk about you','<p>Every step makes a sound, and running carries further than sneaking. Your floor already decides how hard a sofa is to drag.</p><p class="next">'+state('later')+'Footsteps that change with the floor, so soft floors keep you quiet and hard ones give you away. A washing machine that covers your noise. One squeaky board you’ll learn to step over.</p>',floorToy(),true)+
+ '<section class="howWide" id="sys-power"><div class="howCopy">'+state('later')+'<h2>Find the circuit box</h2><p>Each room has its own switch, and nobody ever labeled them properly. Run too many appliances or let water reach the wrong lamp, and a room goes dark. You decide where the box goes when you build. The far end of the basement will seem fine at the time.</p></div>'+fuseBox()+'</section>'+
+ '<section class="howWide" id="sys-fire"><div class="howCopy">'+state('later')+'<h2>Put it out with whatever’s handy</h2><p>Fire jumps between things that sit close together, and soft things catch first. The house itself never burns. This little room runs at double speed.</p></div>'+fireToy()+'</section>'+
+ howRow('water','later','Water goes downstairs','<p>A forgotten tap fills the tub, then the bathroom, then whatever is underneath. Turn it off, mop up or wait for it to dry.</p><p>Everything in the house can be on fire, wet, powered, loud, lit or broken. The fun starts when two of those meet.</p>'+a('living','See one tap ruin an evening','btn outline','Eye'),'<dl class="meetings">'+MEETINGS.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>')+
+ '<section class="howWide" id="sys-stuff"><div class="howCopy">'+state('later')+'<h2>Things break. Things get put away.</h2></div><div class="three"><div><h3>Mending shows</h3><p>Glue the vase back together and the cracks stay visible. You can keep it like that or replace it.</p></div><div><h3>Closets remember</h3><p>Stuff a closet too full and it empties itself on whoever opens it next. That can be an accident.</p></div><div><h3>You fit in the wardrobe</h3><p>Big furniture hides you. You can see out through the crack, but not behind you.</p></div></div></section>'+
+ '<section class="howNext"><h2>Every game plays by the same rules.</h2><p>Each game mode picks the parts of the house that matter, then adds something of its own.</p>'+a('modes','See the game modes','btn','Gamepad2')+'</section></div>'+
+ tenants(a('living','Meet the tenants','btn'))+'</div>'
+ setCut($('.fuse'),{on:'hearthLit'})
+ const stopClips=watchClips(),stopToys=startToys()
+ stopViewer=()=>{stopClips();stopToys()}
+ if(part)requestAnimationFrame(()=>$('#sys-'+part)?.scrollIntoView())
 }

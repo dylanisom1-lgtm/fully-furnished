@@ -11,7 +11,7 @@ const keybtn=(action,text,cls='',ic='',attr='')=>'<button type="button" class="'
 const ib=(action,ic,label,cls='',attr='')=>keybtn(action,'','iconbtn '+cls,ic,'aria-label="'+label+'" title="'+label+'" '+attr)
 const blockTitle=(title,lead='')=>'<div class="subhead"><h2>'+title+'</h2>'+(lead?'<p>'+lead+'</p>':'')+'</div>'
 const mark='<a class="logo" href="#home"><img alt="" src="mark.svg">Fully Furnished</a>'
-const routes=[['home','Home'],['studio','Studio'],['how','How it works'],['modes','Game modes'],['catalogue','Catalogue'],...(GUIDE_LIVE?[['guide','Field guide']]:[])]
+const routes=[['home','Home'],['studio','Studio'],['how','How it works'],['living','The living house'],['modes','Game modes'],['catalogue','Catalogue'],...(GUIDE_LIVE?[['guide','Field guide']]:[])]
 const inv={furniture:DB.items,finishes:DB.finishes,styles:STYLES}
 const tabs={furniture:'Furniture',finishes:'Finishes',styles:'Styles'}
 const slug=(v)=>v.replace(/[^a-z0-9]/gi,'-')
@@ -49,13 +49,14 @@ function roomTabs(mode='room'){
 }
 function landing(){
  title('')
- main.innerHTML='<section class="hero"><div class="shell heroLayout"><div class="intro"><div class="kicker">A home design sandbox</div><h1>Your floor plan.<br><em>Your playground.</em></h1><p>Upload a floor plan. Fully Furnished builds a 3D home you can walk through, decorate and play in.</p><div class="actions">'+a('how','See how it works','btn','House')+a('modes','Game modes','btn outline','Gamepad2')+'</div></div><div class="showcase"><div id="model">'+scene()+'</div><div class="seg heroSwitch" aria-label="Dining room view">'+roomTabs()+'</div></div></div></section>'+
+ main.innerHTML='<section class="hero"><div class="shell heroLayout"><div class="intro"><div class="kicker">A home design sandbox</div><h1>Your floor plan.<br><em>Your playground.</em></h1><p>Upload a floor plan. Fully Furnished builds a 3D home you can decorate, walk through and play in, along with whoever else moves in.</p><div class="actions">'+a('how','See how it works','btn','House')+a('modes','Game modes','btn outline','Gamepad2')+'</div></div><div class="showcase"><div id="model">'+scene()+'</div><div class="seg heroSwitch" aria-label="Dining room view">'+roomTabs()+'</div></div></div></section>'+
  '<section class="split-section" id="farm"><div class="shell dual"><div class="introMini"><div class="kicker">The floor plan generator</div><h2>From drawing to <em>doorway.</em></h2><p>Watch the game build a two-story home from a pair of floor plans, then step inside and look around.</p>'+a('farmhouse','Watch the demo','btn','CirclePlay')+'</div><a class="teaser" href="#farmhouse" aria-label="Watch the Modern Farmhouse demo">'+photo('plan1','Farmhouse main floor')+photo('house','Modern Farmhouse exterior')+'<span>'+icon('ScanLine')+' Modern Farmhouse</span></a></div></section>'+
- '<section class="shell section"><div class="headrow"><div><div class="kicker">The showcase home</div><h2>Make it feel like <em>yours.</em></h2></div>'+a('studio','Explore Studio','btn outline','House')+'</div>'+tour()+'</section>'+
- tenants(a('how','See what’s planned','btn'))+
- '<section class="shell section">'+prototypeTeaser()+'</section>'+
+ '<section class="shell section"><div class="headrow"><div><div class="kicker">How it works</div><h2>A house with rules of <em>its own.</em></h2></div>'+a('how','See how it works','btn outline','House')+'</div>'+systemList()+'</section>'+
+ tenants(a('living','Meet the tenants','btn'))+
  '<section class="dark section"><div class="shell"><div class="headrow"><div><div class="kicker">Game modes</div><h2>Any house, many games.</h2></div>'+a('modes','All game modes','btn pale','Gamepad2')+'</div><div class="featureModes">'+['moving-day','cat-proofing','nightwatch'].map(id=>gameCard(GAMES.find(g=>g.id===id))).join('')+'</div></section>'+
- '<section class="shell section"><div class="headrow"><div><div class="kicker">The catalogue</div><h2>Find the right piece.</h2></div>'+a('catalogue','Browse catalogue','btn outline','Library')+'</div><div class="cards mini">'+['modern_arm_chair_01','it_kitchen_table_023','potted_plant_01','home_shelf'].map(id=>itemCard(refs['furniture/'+id])).join('')+'</div></section>'
+ '<section class="shell section"><div class="headrow"><div><div class="kicker">The showcase home</div><h2>Make it feel like <em>yours.</em></h2></div>'+a('studio','Explore Studio','btn outline','House')+'</div>'+tour()+'</section>'+
+ '<section class="shell section divider">'+prototypeTeaser()+'</section>'+
+ '<section class="shell section divider"><div class="headrow"><div><div class="kicker">The catalogue</div><h2>Find the right piece.</h2></div>'+a('catalogue','Browse catalogue','btn outline','Library')+'</div><div class="cards mini">'+['modern_arm_chair_01','it_kitchen_table_023','potted_plant_01','home_shelf'].map(id=>itemCard(refs['furniture/'+id])).join('')+'</div></section>'
 }
 const tourViews=[['lounge','Living room','Leather recliners, an oak floor and a long view through to the dining table.','Armchairs'],['dinein','Dining room','A trestle table, six spindle chairs and a spot for the cat.','Dining'],['showcase-kitchen','Kitchen','Timber cabinets wrap the corner beside the refrigerator.','Appliances'],['front','Front garden','Follow the driveway past the trees and up to the front steps.',''],['patio','Deck','Step outside the dining room and look over the garden.','']]
 function tour(idx=0){
@@ -105,6 +106,7 @@ const settings={
 function modeArt(g,fast=false){
  return '<div class="setting '+g.id+'">'+photo(settings[g.id],g.id==='nightwatch'?'Nightwatch in the dining room':'In-game setting for '+g.name,fast)+'</div>'
 }
+const modeFacts=g=>{const [level,parts,event]=MODE_HOUSE[g.id];return '<dl class="modeFacts"><div><dt>Danger</dt><dd>'+DANGER[level].join('. ')+'</dd></div><div><dt>What matters</dt><dd>'+parts+'</dd></div><div><dt>The house’s turn</dt><dd>'+event+'</dd></div></dl>'}
 function gameCard(g){
  return '<a class="gamecard" href="#modes/'+g.id+'"><div class="gamepic">'+modeArt(g)+'</div><h3>'+g.name+'</h3><p>'+g.lead+'</p><small>'+g.type+' · '+(g.id==='nightwatch'?'Prototype':'To come')+'</small></a>'
 }
@@ -114,12 +116,13 @@ function modes(g){
  title(g?g.name:'Game modes')
  if(g?.id==='nightwatch'){nightwatch(g);return}
  const [night,...ideas]=GAMES
- main.innerHTML='<div class="shell page modesPage"><div class="pagehead"><h1>Game modes</h1><p class="lede">Every mode is designed to be played in any house, including the floor plans you import.</p></div>'+
+ main.innerHTML='<div class="shell page modesPage"><div class="pagehead"><h1>Game modes</h1><p class="lede">Your house can be cozy on Tuesday and overrun by Friday. Every mode is designed to be played in any house, including the floor plans you import.</p></div>'+
  '<section class="ideas" id="ideas"><div class="subhead"><h2>On the drawing board</h2><p>Ideas for modes to come. Rules may change.</p></div><div class="ideaList">'+
  ideas.map(x=>'<h3><button type="button" data-action="idea:'+x.id+'" aria-controls="idea-'+x.id+'" aria-expanded="false"><span>'+x.name+'</span><small>'+x.type+'</small></button></h3>'+
-  '<div class="idea" id="idea-'+x.id+'">'+modeArt(x)+'<p class="ideaLead">'+x.lead+'</p><p>'+x.intro+'</p><p>'+x.detail+'</p><p class="ideaGoal"><strong>The goal</strong>'+x.goal+'</p></div>').join('')+'</div></section>'+
+  '<div class="idea" id="idea-'+x.id+'">'+modeArt(x)+'<p class="ideaLead">'+x.lead+'</p><p>'+x.intro+'</p><p>'+x.detail+'</p><p class="ideaGoal"><strong>The goal</strong>'+x.goal+'</p>'+modeFacts(x)+'</div>').join('')+'</div></section>'+
  '<section class="playable"><div class="subhead"><h2>The first one we’re testing</h2></div>'+
- '<section class="nightCard">'+clip('dark','A zombie knocking out two lamps in the living room')+'<div><div class="kicker">Prototype</div><h2>'+night.name+'</h2><p>'+night.lead+'</p>'+a('modes/nightwatch','See Nightwatch','btn','Moon')+'</div></section>'+'</section></div>'
+ '<section class="nightCard">'+clip('dark','A zombie knocking out two lamps in the living room')+'<div><div class="kicker">Prototype</div><h2>'+night.name+'</h2><p>'+night.lead+'</p>'+a('modes/nightwatch','See Nightwatch','btn','Moon')+'</div></section>'+'</section>'+
+ '<section class="crossing"><div>'+state('later')+'<h2 style="margin-top:16px">When a game begins, the house crosses over</h2><p>On an ordinary day the worst you’ll get is a tripped switch or a dripping tap. Start a game and the lights dip, the clocks all strike at once, and you’re standing inside a stranger version of home.</p><p>When it ends, it’s morning. The damage is gone. The tenants remember everything.</p>'+a('living','Meet the tenants','btn outline','Eye').replace('class="btn outline"','class="btn outline" style="margin-top:28px"')+'</div><dl class="levels">'+Object.entries(DANGER).map(([id,[name,line]])=>'<div><dt>'+name+'</dt><dd>'+line+'<small>'+GAMES.filter(x=>MODE_HOUSE[x.id][0]===id).map(x=>x.name).join(', ')+'</small></dd></div>').join('')+'</dl></section></div>'
  showIdea(g||(wideList.matches?ideas[0]:null))
  const stopClips=watchClips(),fill=()=>{if(wideList.matches&&!$('.idea.open'))showIdea(ideas[0])}
  wideList.addEventListener('change',fill)
@@ -393,7 +396,7 @@ function search(){
  let field=$('#finder');field.focus()
  const run=()=>{
  let q=field.value.trim(),html=''
- let groups=q?[['Pages',[{name:'Floor plan demo · Modern Farmhouse',id:'farmhouse',lead:'video 3D walkthrough import'},{name:'From drawing to house',id:'guide/generator',lead:'how the floor plan generator reads walls openings rooms stairs roof'},{name:'Early web prototype',id:'prototype',lead:'play browser house walk first version'},...routes.map(([id,name])=>({name,id}))]],['Game modes',GAMES],...(GUIDE_LIVE?[['Field guide',GUIDES]]:[]),['Styles',STYLES],['Furniture',DB.items],['Finishes',DB.finishes]]:[['Popular',[
+ let groups=q?[['Pages',[{name:'Floor plan demo · Modern Farmhouse',id:'farmhouse',lead:'video 3D walkthrough import'},{name:'From drawing to house',id:'guide/generator',lead:'how the floor plan generator reads walls openings rooms stairs roof'},{name:'Early web prototype',id:'prototype',lead:'play browser house walk first version'},...SYSTEMS.map(([id,,name,lead])=>({name,id:'how/'+id,lead})),...TENANTS.map(([,name,lead])=>({name,id:'living',lead})),...routes.map(([id,name])=>({name,id}))]],['Game modes',GAMES],...(GUIDE_LIVE?[['Field guide',GUIDES]]:[]),['Styles',STYLES],['Furniture',DB.items],['Finishes',DB.finishes]]:[['Popular',[
  {name:'Modern Farmhouse demo',id:'farmhouse'},GAMES[0],GUIDE_LIVE?GUIDES[0]:{name:'From drawing to house',id:'guide/generator'},STYLES[3],refs['furniture/sofa_02']]]]
  for(let [label,list]of groups){
   let rows=list.filter(x=>!q||matches([lookup(x),x.lead,x.intro,x.category,x.steps?guideText(x):''].join(' '),q))
@@ -417,7 +420,7 @@ function route(){
  let [page,type,id]=dest.split('/')
  if(page==='guide'&&!GUIDE_LIVE&&type!=='generator')page='home'
  current=page==='farmhouse'||page==='prototype'||page==='guide'&&!GUIDE_LIVE?'studio':page
- if(!['catalogue','saved','guide','modes','studio','how','farmhouse','prototype','home'].includes(page))current='home'
+ if(!['catalogue','saved','guide','modes','studio','how','living','farmhouse','prototype','home'].includes(page))current='home'
  topbar()
  let prev=history.state,back=prev?.type&&prev?.filter
  if(back)filter={...prev.filter}
@@ -431,7 +434,8 @@ function route(){
  else if(page==='farmhouse')farmhouse()
  else if(page==='prototype')prototype()
  else if(page==='studio')studio()
- else if(page==='how')how()
+ else if(page==='how')how(SYSTEMS.some(x=>x[0]===type)&&!prev?.scroll?type:'')
+ else if(page==='living')living()
  else landing()
  if(jump?.group&&$('.sideList')){filter.category=jump.group;filter.page=1;results()}
  if(jump?.query){let t=$('#catalogSearch')||$('#topic');if(t){t.value=jump.query;t.dispatchEvent(new Event('input'))}}
@@ -528,7 +532,13 @@ document.addEventListener('click',e=>{
  case 'cat':filter.category=val;filter.page=1;results();toListTop();break
  case 'openSearch':{const on=$('.listing').classList.toggle('searchOpen');el.setAttribute('aria-expanded',on);if(on)$('#catalogSearch').focus();else if(filter.q){$('#catalogSearch').value='';filter.q='';filter.page=1;results()}break}
  case 'idea':pickIdea(val,el);break
-  case 'rule':showRule(val);break
+  case 'story':tellStory(+val,0);break
+ case 'storyStep':stepStory(+val);break
+ case 'breaker':flipBreaker(val,el);break
+ case 'floor':showFloor(+val);break
+ case 'tool':pickTool(val);break
+ case 'fireReset':fireReset();break
+ case 'trust':showTrust(+val);break
  case 'unit':metric=val==='cm';try{localStorage.ffUnits=val}catch{};if($('#resultList')){results();if($('.unit'))$('.unit').outerHTML=measurement()}else{let [_,u,k]=location.hash.split('/');detailPage(refs[u+'/'+k])}break
  case 'search':search();break
  case 'moreResults':jump={query:$('#finder').value};go(val==='Field guide'?'guide':'catalogue/'+val.toLowerCase());break
